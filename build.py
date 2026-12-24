@@ -15,7 +15,7 @@ data = lambda name: json.loads(read("content", name + ".json"))
 esc = lambda s: html.escape(str(s), quote=True)
 
 site, stories, posts, people = data("site"), data("stories"), data("posts"), data("people")
-projects = data("projects")
+projects = sorted(data("projects"), key=lambda p: p.get("ended", ""), reverse=True)   # latest first
 
 # slug, template, menu label, title, description
 PAGES = [
@@ -91,9 +91,12 @@ def partner(p, root):
 ICON_DOWN = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>'
 
 
-def project_card(p, root, level="h2"):
+def project_card(p, root, level="h2", poster=False):
+    pic = (f'<span class="shot poster"><img src="{root}img/{p["poster"][0]}" alt="" width="{p["poster"][2]}" height="{p["poster"][3]}" loading="lazy"></span>'
+           if poster and p.get("poster") else
+           f'<span class="shot"><img src="{root}img/{p["hero"]}" alt="" width="2000" height="1334" loading="lazy"></span>')
     return f"""<a class="project-card" href="{root}projects/{p['id']}/">
-  <span class="shot"><img src="{root}img/{p['hero']}" alt="" width="2000" height="1334" loading="lazy"></span>
+  {pic}
   <span class="project-card-text">
     <span class="when">{esc(p['year'])}</span>
     <{level}>{esc(p['name'])}</{level}>
@@ -162,7 +165,7 @@ def project_body(p, root):
     out.append(f'<section class="p-experts"><div class="wrap grid"><div class="p-experts-head"><h2>{esc(p["experts_heading"])}</h2>{intro}</div><ul class="experts{kind}">' + "".join(expert(e) for e in p["experts"]) + '</ul></div></section>')
 
     if p.get("voices_lead"):
-        lead = "".join(f'<li>{("<i>" + esc(tag) + "</i>") if tag else ""}<b>{esc(n)}</b><span>{esc(r)}</span></li>' for n, r, tag in p["voices_lead"])
+        lead = "".join(f'<li{" class=chief" if tag else ""}>{("<i>" + esc(tag) + "</i>") if tag else ""}<b>{esc(n)}</b>' + "".join(f"<span>{esc(line)}</span>" for line in r) + "</li>" for n, r, tag in p["voices_lead"])
         rest = "".join(f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in p.get("voices", []))
         out.append(f'<section class="p-voices sand"><div class="wrap"><h2>{esc(p["voices_heading"])}</h2><ol class="voices-lead">{lead}</ol>'
                    f'<h3 class="voices-more">{esc(p["voices_more_heading"])}</h3><ul class="voices-rest">{rest}</ul></div></section>')
@@ -218,7 +221,7 @@ def render(slug, template, title, description, root, is_404=False, extra=None):
         "advisors": "\n".join(person(p, root) for p in people["advisors"]),
         "advocates": "\n".join(f"<li><b>{esc(n)}</b><span>{esc(r)}</span></li>" for n, r in people["advocates"]),
         "project_cards": "\n".join(project_card(p, root) for p in projects),
-        "project_cards_home": "\n".join(project_card(p, root, "h3") for p in projects),
+        "project_cards_home": "\n".join(project_card(p, root, "h3", poster=True) for p in projects),
         **(extra or {}),
     }
     content = fill(read("templates", template + ".html"), {**common, **page})

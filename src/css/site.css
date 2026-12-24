@@ -368,6 +368,10 @@ a.partner:hover strong{color:var(--green)}
 .project-row .project-card{display:block;border:0;padding:0}
 .project-row .project-card .shot{margin-bottom:18px}
 .project-row .sum{display:none}
+/* On the home page each project is shown by its poster, all in the same frame. */
+.project-card .shot.poster{aspect-ratio:1;background:none;border-radius:0;overflow:visible}
+.project-card .shot.poster img{object-fit:contain;object-position:50% 0;filter:drop-shadow(0 14px 18px rgba(20,33,29,.22))}
+.project-card:hover .shot.poster img{transform:scale(1.03)}
 
 .project-head{position:relative;background:var(--deep);overflow:clip}
 .project-hero{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:settle 1.6s var(--ease) both}
@@ -446,20 +450,22 @@ a.partner:hover strong{color:var(--green)}
 .experts .role{font-size:13.5px;line-height:1.5;color:var(--ink);margin-top:7px}
 .experts .place{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:8px}
 .experts .about{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:10px}
-/* Opening-evening speakers: the chief guest first and largest, then two, then the rest apart. */
-.voices-lead{list-style:none;padding:0;margin-top:clamp(28px,4vw,56px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap)}
-.voices-lead li{padding:22px 0;border-top:2px solid var(--green);display:flex;flex-direction:column;gap:6px}
-.voices-lead li:first-child{grid-column:1 / -1;padding-bottom:32px}
-.voices-lead b{font-family:Sora,sans-serif;font-weight:600;font-size:clamp(20px,1.9vw,26px);letter-spacing:-.02em;line-height:1.15}
-.voices-lead li:first-child b{font-size:clamp(28px,4vw,56px);font-weight:700;letter-spacing:-.03em;color:var(--green)}
-.voices-lead span{font-size:16px;color:var(--ink);max-width:52ch}
-.voices-lead li:first-child span{font-size:clamp(17px,1.5vw,20px)}
-.voices-lead i{font-style:normal;font-family:Sora,sans-serif;font-weight:600;font-size:14px;color:var(--red-press)}
-.voices-more{margin-top:clamp(36px,5vw,64px);font-size:16px;color:var(--muted);font-weight:600}
-.voices-rest{list-style:none;padding:0;margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--gap)}
-.voices-rest li{padding:14px 0;border-top:1px solid var(--rule)}
-.voices-rest b{display:block;font-family:Sora,sans-serif;font-weight:600;font-size:16px}
-.voices-rest span{font-size:14.5px;color:var(--muted)}
+/* Opening-evening speakers: one grid, one rule weight, everything starting on the same
+   line. The chief guest is marked by a label and colour, not by taking a row to himself. */
+.voices-lead,.voices-rest{list-style:none;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--gap);align-items:start}
+.voices-lead{margin-top:clamp(28px,4vw,48px)}
+.voices-lead li{grid-column:span 4;padding-top:18px;border-top:2px solid var(--green);display:flex;flex-direction:column;gap:4px}
+.voices-lead li::before{content:"";height:20px}
+.voices-lead li.chief::before{display:none}
+.voices-lead i{font-style:normal;font-family:Sora,sans-serif;font-weight:600;font-size:13px;line-height:20px;color:var(--red-press)}
+.voices-lead b{font-family:Sora,sans-serif;font-weight:600;font-size:clamp(20px,1.8vw,24px);letter-spacing:-.02em;line-height:1.18;margin-bottom:6px}
+.voices-lead .chief b{color:var(--green)}
+.voices-lead span{font-size:14px;line-height:1.45;color:var(--ink)}
+.voices-more{margin-top:clamp(32px,4vw,52px);font-size:14px;color:var(--muted);font-weight:600}
+.voices-rest{margin-top:12px}
+.voices-rest li{grid-column:span 3;padding-top:14px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:3px}
+.voices-rest b{font-family:Sora,sans-serif;font-weight:600;font-size:16px;line-height:1.25}
+.voices-rest span{font-size:14px;color:var(--muted)}
 .p-voices h2{grid-column:1 / span 4;font-size:clamp(26px,3vw,40px)}
 .p-recording .soon{margin-top:20px;font-size:clamp(18px,1.8vw,22px)}
 .p-recording .play{max-width:860px;margin-top:28px}
@@ -537,8 +543,9 @@ a.partner:hover strong{color:var(--green)}
   .p-highlight-art,.p-highlight-text{grid-column:1 / -1}
   .p-highlight-art{max-width:460px;margin-inline:auto}
   .p-highlight-text{margin-top:24px}
-  .voices-lead{grid-template-columns:1fr}
-  .voices-rest{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .voices-lead li{grid-column:1 / -1;padding-bottom:22px}
+  .voices-lead li::before{display:none}
+  .voices-rest li{grid-column:span 6;padding-bottom:16px}
   .experts{grid-template-columns:1fr}
 }
 /* ── Tablets: the phone stacking above is too thin for them, so columns come back ── */
@@ -560,7 +567,9 @@ a.partner:hover strong{color:var(--green)}
   .room{grid-template-columns:repeat(3,minmax(0,1fr))}
   .p-highlight-art{grid-column:1 / span 6;max-width:none;margin:0}
   .p-highlight-text{grid-column:7 / -1;margin-top:0}
-  .voices-lead{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .voices-lead li{grid-column:span 4;padding-bottom:0}
+  .voices-lead li:not(.chief)::before{display:block}
+  .voices-rest li{grid-column:span 3}
   .feature-story .story{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
   .feature-story .story h2{margin-top:0}
   .post.feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}

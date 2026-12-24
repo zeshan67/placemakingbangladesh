@@ -188,7 +188,112 @@
       "Poster for Stories on Three Wheels: a rickshaw puller under a red and white umbrella on a rain-soaked Dhaka street",
       1600,
       2000
-    ]
+    ],
+    "ended": "2026-05-17"
+  },
+  {
+    "id": "public-talk-urban-placemaking",
+    "name": "Public Talk: Urban Placemaking",
+    "year": "2026",
+    "question": "What placemaking means here.",
+    "summary": "A public talk for younger people on what placemaking is in Bangladesh: how it is already done here in a vernacular way, and how local knowledge gives the idea its context.",
+    "hero": "p-talk-hero.webp",
+    "hero_alt": "The gallery filled with seated and standing visitors during the talk",
+    "facts": [
+      [
+        "When",
+        "15 May 2026, 5:30 pm"
+      ],
+      [
+        "Where",
+        "Gallery 5, Bangladesh Shilpakala Academy, Dhaka"
+      ],
+      [
+        "With",
+        "Claymire and Bangladesh Shilpakala Academy"
+      ]
+    ],
+    "why_heading": "Why a talk",
+    "why": [
+      "Placemaking is often explained with examples from somewhere else. This talk started from here.",
+      "Four practitioners spoke to a room of students and young designers about work they do in Bangladesh: toilets that make markets and bus stands usable for women, cities planned for the people who live in them, architecture practised with communities, and housing shaped with the urban poor.",
+      "The point was simple. Much of what the world calls placemaking has long been done here in its own vernacular way, and local knowledge is what makes the idea fit."
+    ],
+    "experts_heading": "Who spoke",
+    "experts_intro": "",
+    "experts": [
+      {
+        "name": "Farhana Rashid",
+        "role": "Founder and CEO, Bhumijo",
+        "place": "Dhaka, Bangladesh",
+        "url": "https://bhumijo.com/",
+        "about": "Bhumijo builds and runs hygienic, inclusive public toilets in kitchen markets, transport hubs, hospitals and tourist spots, so that women and people with disabilities can stay out in the city."
+      },
+      {
+        "name": "Farzana Islam Toma",
+        "role": "Consultant, Sustainable City Program, World Resource Institute",
+        "place": "Dhaka, Bangladesh",
+        "url": "https://www.wri.org/cities",
+        "about": "WRI’s cities work is about building cities that are good for people, nature and the climate."
+      },
+      {
+        "name": "S. M. Rumman Mashrur Chowdhury",
+        "role": "Assistant Professor, Department of Architecture, UAP. Architect. Partner, Plural Works and Chorcha Sthapatijog",
+        "place": "Dhaka, Bangladesh",
+        "url": "https://www.facebook.com/Chorcha.Sthapatijog/"
+      },
+      {
+        "name": "Humayra Anan",
+        "role": "Assistant Professor, Department of Architecture, DUET",
+        "place": "Gazipur, Bangladesh",
+        "url": "https://profile.duet.ac.bd/u/anan0302",
+        "about": "Began as a community architect with POCAA. Works on community-led development, housing for the urban poor, climate resilience and the documentation of vernacular architecture."
+      }
+    ],
+    "room_heading": "In the room",
+    "room_text": "",
+    "photos": [
+      [
+        "p-talk-room-1.webp",
+        "Four speakers seated in front of the talk poster"
+      ],
+      [
+        "p-talk-room-3.webp",
+        "A speaker holds a microphone and a notebook while the panellist beside her listens"
+      ],
+      [
+        "p-talk-room-4.webp",
+        "Audience members seated close together in the gallery"
+      ]
+    ],
+    "recording": "",
+    "recording_note": "A recording of the talk will be added here when it is ready.",
+    "record": [
+      "See the talk on Claymire",
+      "https://claymire.org/dialogue/"
+    ],
+    "lenses_heading": "What the talk set out to do",
+    "lenses": [
+      [
+        "Explain it",
+        "Say plainly what placemaking is in the context of Bangladesh, for people meeting the idea for the first time."
+      ],
+      [
+        "Show how it is done here",
+        "Look at how these ideas are already carried out in a vernacular manner, in markets, lanes and settlements."
+      ],
+      [
+        "Start from local knowledge",
+        "Show how what people here already know helped put the idea in context."
+      ]
+    ],
+    "poster": [
+      "p-talk-poster.webp",
+      "Poster for the Talk on Urban Placemaking, showing the four speakers",
+      1350,
+      1350
+    ],
+    "ended": "2026-05-15"
   },
   {
     "id": "the-healing-space",
@@ -366,17 +471,29 @@
     "voices_lead": [
       [
         "Professor Dr. Khandaker Shabbir Ahmed",
-        "Architect. Former President, Institute of Architects Bangladesh",
+        [
+          "Professor, Department of Architecture, Bangladesh University of Engineering & Technology",
+          "Former Dean, Faculty of Architecture & Planning, BUET",
+          "Former President, Institute of Architects, Bangladesh",
+          "Member, Committee for Advanced Studies and Research (CASR)",
+          "Member, Board of Trustees, BUET Trust Fund"
+        ],
         "Chief guest"
       ],
       [
         "M. François Chambraud",
-        "Director, Alliance Française de Dhaka",
+        [
+          "Director, Alliance Française de Dhaka"
+        ],
         ""
       ],
       [
         "Prof. Dr. Nurur Rahman Khan",
-        "Architect and academician. Partner, TKNRK. Dean, Faculty of Science, Engineering & Technology, Bangladesh University",
+        [
+          "Architect and academician",
+          "Partner, TKNRK",
+          "Dean, Faculty of Science, Engineering & Technology, Bangladesh University"
+        ],
         ""
       ]
     ],
@@ -386,109 +503,7 @@
       "Poster for A Healing Space: an ink drawing of a lively public space under a flyover, with a child on a swing, people playing badminton and a tea stall",
       1974,
       2000
-    ]
-  },
-  {
-    "id": "public-talk-urban-placemaking",
-    "name": "Public Talk: Urban Placemaking",
-    "year": "2026",
-    "question": "What placemaking means here.",
-    "summary": "A public talk for younger people on what placemaking is in Bangladesh: how it is already done here in a vernacular way, and how local knowledge gives the idea its context.",
-    "hero": "p-talk-hero.webp",
-    "hero_alt": "The gallery filled with seated and standing visitors during the talk",
-    "facts": [
-      [
-        "When",
-        "15 May 2026, 5:30 pm"
-      ],
-      [
-        "Where",
-        "Gallery 5, Bangladesh Shilpakala Academy, Dhaka"
-      ],
-      [
-        "With",
-        "Claymire and Bangladesh Shilpakala Academy"
-      ]
     ],
-    "why_heading": "Why a talk",
-    "why": [
-      "Placemaking is often explained with examples from somewhere else. This talk started from here.",
-      "Four practitioners spoke to a room of students and young designers about work they do in Bangladesh: toilets that make markets and bus stands usable for women, cities planned for the people who live in them, architecture practised with communities, and housing shaped with the urban poor.",
-      "The point was simple. Much of what the world calls placemaking has long been done here in its own vernacular way, and local knowledge is what makes the idea fit."
-    ],
-    "experts_heading": "Who spoke",
-    "experts_intro": "",
-    "experts": [
-      {
-        "name": "Farhana Rashid",
-        "role": "Founder and CEO, Bhumijo",
-        "place": "Dhaka, Bangladesh",
-        "url": "https://bhumijo.com/",
-        "about": "Bhumijo builds and runs hygienic, inclusive public toilets in kitchen markets, transport hubs, hospitals and tourist spots, so that women and people with disabilities can stay out in the city."
-      },
-      {
-        "name": "Farzana Islam Toma",
-        "role": "Consultant, Sustainable City Program, World Resource Institute",
-        "place": "Dhaka, Bangladesh",
-        "url": "https://www.wri.org/cities",
-        "about": "WRI’s cities work is about building cities that are good for people, nature and the climate."
-      },
-      {
-        "name": "S. M. Rumman Mashrur Chowdhury",
-        "role": "Assistant Professor, Department of Architecture, UAP. Architect. Partner, Plural Works and Chorcha Sthapatijog",
-        "place": "Dhaka, Bangladesh",
-        "url": "https://www.facebook.com/Chorcha.Sthapatijog/"
-      },
-      {
-        "name": "Humayra Anan",
-        "role": "Assistant Professor, Department of Architecture, DUET",
-        "place": "Gazipur, Bangladesh",
-        "url": "https://profile.duet.ac.bd/u/anan0302",
-        "about": "Began as a community architect with POCAA. Works on community-led development, housing for the urban poor, climate resilience and the documentation of vernacular architecture."
-      }
-    ],
-    "room_heading": "In the room",
-    "room_text": "",
-    "photos": [
-      [
-        "p-talk-room-1.webp",
-        "Four speakers seated in front of the talk poster"
-      ],
-      [
-        "p-talk-room-3.webp",
-        "A speaker holds a microphone and a notebook while the panellist beside her listens"
-      ],
-      [
-        "p-talk-room-4.webp",
-        "Audience members seated close together in the gallery"
-      ]
-    ],
-    "recording": "",
-    "recording_note": "A recording of the talk will be added here when it is ready.",
-    "record": [
-      "See the talk on Claymire",
-      "https://claymire.org/dialogue/"
-    ],
-    "lenses_heading": "What the talk set out to do",
-    "lenses": [
-      [
-        "Explain it",
-        "Say plainly what placemaking is in the context of Bangladesh, for people meeting the idea for the first time."
-      ],
-      [
-        "Show how it is done here",
-        "Look at how these ideas are already carried out in a vernacular manner, in markets, lanes and settlements."
-      ],
-      [
-        "Start from local knowledge",
-        "Show how what people here already know helped put the idea in context."
-      ]
-    ],
-    "poster": [
-      "p-talk-poster.webp",
-      "Poster for the Talk on Urban Placemaking, showing the four speakers",
-      1350,
-      1350
-    ]
+    "ended": "2025-09-27"
   }
 ]
