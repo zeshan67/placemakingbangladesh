@@ -27,14 +27,17 @@
   </div>
 </section>
 
-<section class="place sand" aria-label="A place can be">
-  <div class="wrap">
-    <p class="place-lead">A place can be</p>
-    <div class="place-slot" aria-hidden="true"><div class="place-word" id="place-word">{{place_first}}</div></div>
-    <p class="place-gloss" id="place-gloss" aria-hidden="true">{{place_first_gloss}}</p>
-    <p class="sr">{{place_sentence}}</p>
+<section class="place sand" aria-label="A place can be" data-place style="--steps:{{place_count}}">
+  <div class="place-stick">
+    <div class="wrap">
+      <p class="place-lead">A place can be</p>
+      <div class="place-slot" aria-hidden="true"><div class="place-word" id="place-word">{{place_first}}</div></div>
+      <p class="place-gloss" id="place-gloss" aria-hidden="true">{{place_first_gloss}}</p>
+      <div class="place-ticks" role="group" aria-label="Jump to a place">{{place_ticks}}</div>
+      <p class="sr">{{place_sentence}}</p>
+    </div>
+    <img class="wheel" id="wheel" src="{{root}}img/wheel.webp" alt="" width="900" height="900" loading="lazy">
   </div>
-  <img class="wheel" id="wheel" src="{{root}}img/wheel.webp" alt="" width="900" height="900" loading="lazy">
   <script type="application/json" id="places">{{places_json}}</script>
 </section>
 
@@ -57,7 +60,7 @@
 <section class="who sand">
   <div class="wrap">
     <h2>Who Will Be Placemakers?</h2>
-    <p class="who-roles">Architects, urban designers, engineers, journalists, environmentalists, artists, researchers <em>and above all, citizens.</em></p>
+    <p class="who-roles" data-fill>Architects, urban designers, engineers, journalists, environmentalists, artists, researchers <em>and above all, citizens.</em></p>
   </div>
   <div class="who-row">
     <div class="who-photo"><img data-parallax src="{{root}}img/exhibit-3.webp" alt="Three young visitors looking at a phone together between exhibition boards" width="1500" height="761" loading="lazy"></div>
@@ -84,6 +87,7 @@
   <div class="rail" data-rail tabindex="0" aria-label="Video stories">
     {{stories_rail}}
   </div>
+  <div class="wrap"><div class="rail-bar" aria-hidden="true"><i data-rail-bar></i></div></div>
 </section>
 
 <section class="partners">

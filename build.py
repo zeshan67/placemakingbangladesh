@@ -113,6 +113,8 @@ def render(slug, template, title, description, root, is_404=False):
         "place_first": esc(places[0][0]), "place_first_gloss": esc(places[0][1]),
         "place_sentence": "A place can be " + ", ".join(esc(g) for _, g in places[:-1]) + " or " + esc(places[-1][1]) + ".",
         "places_json": json.dumps(places, ensure_ascii=False),
+        "place_count": len(places),
+        "place_ticks": "".join(f'<button type="button" data-place-i="{i}" aria-label="{esc(g)}" title="{esc(g)}"{" aria-current=\'true\'" if i == 0 else ""}></button>' for i, (_, g) in enumerate(places)),
         "stories_rail": "\n".join(story(s, eager=i < 3) for i, s in enumerate(stories[:6])),
         "stories_feature": story(stories[0], "h2", eager=True) if stories else "",
         "stories_grid": "\n".join(story(s) for s in stories[1:]),
