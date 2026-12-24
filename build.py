@@ -15,6 +15,7 @@ data = lambda name: json.loads(read("content", name + ".json"))
 esc = lambda s: html.escape(str(s), quote=True)
 
 site, stories, posts, people = data("site"), data("stories"), data("posts"), data("people")
+projects = data("projects")
 
 # slug, template, menu label, title, description
 PAGES = [
@@ -22,6 +23,8 @@ PAGES = [
      "A growing network of Bangladeshi individuals working for public spaces that are inclusive, accessible and alive with possibilities, for everyone."),
     ("stories", "stories", "Stories", "Stories · Placemaking Bangladesh",
      "Films and conversations from Placemaking Bangladesh: rickshaws, schools, displacement and what makes placemaking in South Asia its own."),
+    ("projects", "projects", "Projects", "Projects · Placemaking Bangladesh",
+     "Outreach campaigns that brought a younger audience to placemaking: Stories on Three Wheels, The Healing Space and a public talk on urban placemaking."),
     ("blog", "blog", "Blog", "Blog · Placemaking Bangladesh",
      "Essays on placemaking in Bangladesh: vernacular architecture, local craft, tea stalls, ghats and the future of public life."),
     ("about-us", "about", "About Us", "About Us · Placemaking Bangladesh",
@@ -85,6 +88,78 @@ def partner(p, root):
     return f'<div class="partner">{inner}</div>'
 
 
+ICON_DOWN = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>'
+
+
+def project_card(p, root, level="h2"):
+    return f"""<a class="project-card" href="{root}projects/{p['id']}/">
+  <span class="shot"><img src="{root}img/{p['hero']}" alt="" width="2000" height="1334" loading="lazy"></span>
+  <span class="project-card-text">
+    <span class="when">{esc(p['year'])}</span>
+    <{level}>{esc(p['name'])}</{level}>
+    <span class="ask">{esc(p['question'])}</span>
+    <span class="sum">{esc(p['summary'])}</span>
+  </span>
+</a>"""
+
+
+def project_body(p, root):
+    """The sections of one project page, in reading order. A project only gets the
+    sections it has content for."""
+    out = []
+    img = lambda f, alt, w=960, h=640: f'<img src="{root}img/{f}" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy">'
+
+    if p.get("numbers"):
+        out.append('<section class="p-numbers deep"><div class="wrap"><dl>' + "".join(
+            f'<div><dt data-count>{esc(n)}</dt><dd>{esc(t)}</dd></div>' for n, t in p["numbers"]) + '</dl></div></section>')
+
+    out.append(f'<section class="p-why"><div class="wrap grid"><h2>{esc(p["why_heading"])}</h2><div class="p-why-text">'
+               + f'<p class="lede">{esc(p["why"][0])}</p>' + "".join(f"<p>{esc(t)}</p>" for t in p["why"][1:]) + '</div></div></section>')
+
+    if p.get("route"):
+        out.append(f'<section class="p-route sand"><div class="wrap"><h2>{esc(p["route_heading"])}</h2><ol class="route">' + "".join(
+            f'<li><b>{esc(a)}</b><span>{esc(b)}</span></li>' for a, b in p["route"]) + '</ol></div></section>')
+
+    if p.get("lenses"):
+        out.append('<section class="p-lenses sand"><div class="wrap"><h2>Three ways a place can heal</h2><div class="lenses">' + "".join(
+            f'<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in p["lenses"]) + '</div></div></section>')
+
+    if p.get("recording") or p.get("recording_note"):
+        if p.get("recording"):
+            vid = video_id(p["recording"])
+            inner = f'<button class="play" data-video="{vid}" aria-label="Play: {esc(p["name"])}"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="disc">{ICON_PLAY}</span></button>'
+        else:
+            inner = f'<p class="soon">{esc(p["recording_note"])}</p>'
+        out.append(f'<section class="p-recording deep"><div class="wrap"><h2>Watch the talk</h2>{inner}</div></section>')
+
+    if p.get("works"):
+        cards = "".join(f'<figure class="work">{img(w["image"], w["title"] + " by " + w["by"], 960, 1358)}<figcaption><b>{esc(w["title"])}</b><span>{esc(w["by"])}</span><i>{esc(w["note"])}</i></figcaption></figure>' for w in p["works"])
+        out.append(f'<section class="p-works"><div class="wrap p-works-head"><div><h2>{esc(p["work_heading"])}</h2><p>{esc(p["work_intro"])}</p></div>'
+                   f'<div class="rail-nav dark"><button data-rail-prev aria-label="Earlier works">{ICON_PREV}</button><button data-rail-next aria-label="More works">{ICON_NEXT}</button></div></div>'
+                   f'<div class="rail works-rail" data-rail tabindex="0" aria-label="Works">{cards}</div>'
+                   f'<div class="wrap"><div class="rail-bar dark" aria-hidden="true"><i data-rail-bar></i></div>'
+                   f'<a class="arrow-link" href="{esc(p["record"][1])}" target="_blank" rel="noopener">{esc(p["record"][0])}</a></div></section>')
+
+    if p.get("photos"):
+        shots = "".join(f'<div class="shot">{img(f, alt)}</div>' for f, alt in p["photos"])
+        text = f'<p>{esc(p["room_text"])}</p>' if p.get("room_text") else ""
+        out.append(f'<section class="p-room sand"><div class="wrap"><h2>{esc(p["room_heading"])}</h2>{text}<div class="room n{len(p["photos"])}">{shots}</div></div></section>')
+
+    people_html = "".join(
+        f'<li>{("<span class=face>" + img(e["image"], "Portrait of " + e["name"], 400, 400) + "</span>") if e.get("image") else ""}<b>{esc(e["name"])}</b><span>{esc(e["role"])}</span></li>'
+        for e in p["experts"])
+    intro = f'<p>{esc(p["experts_intro"])}</p>' if p.get("experts_intro") else ""
+    out.append(f'<section class="p-experts"><div class="wrap grid"><div class="p-experts-head"><h2>{esc(p["experts_heading"])}</h2>{intro}</div><ul class="experts{" faces" if p["experts"][0].get("image") else ""}">{people_html}</ul></div></section>')
+
+    if p.get("voices"):
+        out.append(f'<section class="p-voices sand"><div class="wrap grid"><h2>{esc(p["voices_heading"])}</h2><ul class="roll">' + "".join(
+            f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in p["voices"]) + '</ul></div></section>')
+
+    if not p.get("works"):
+        out.append(f'<section class="p-record"><div class="wrap"><a class="arrow-link" href="{esc(p["record"][1])}" target="_blank" rel="noopener">{esc(p["record"][0])}</a></div></section>')
+    return "\n".join(out)
+
+
 def fill(template, values):
     def sub(m):
         key = m.group(1)
@@ -93,17 +168,23 @@ def fill(template, values):
     return re.sub(r"\{\{(\w+)\}\}", sub, template)
 
 
-def render(slug, template, title, description, root, is_404=False):
+def render(slug, template, title, description, root, is_404=False, extra=None):
     places = site["places"]
     current = ' aria-current="page"'
-    nav = "".join(
-        f'<a href="{root}{s + "/" if s else ""}"{current if s == slug and not is_404 else ""}>{label}</a>'
-        for s, _, label, _, _ in PAGES if label)
+    def nav_item(s, label):
+        here = current if (s == slug or (s == "projects" and slug.startswith("projects/"))) and not is_404 else ""
+        link = f'<a href="{root}{s + "/" if s else ""}"{here}>{label}</a>'
+        if s != "projects": return link
+        subs = "".join(f'<a href="{root}projects/{p["id"]}/"{current if slug == "projects/" + p["id"] else ""}>{esc(p["name"])}</a>' for p in projects)
+        return (f'<div class="nav-group">{link}<button class="nav-more" aria-expanded="false" aria-controls="nav-projects" aria-label="Show projects">{ICON_DOWN}</button>'
+                f'<div class="nav-sub" id="nav-projects">{subs}</div></div>')
+    nav = "".join(nav_item(s, label) for s, _, label, _, _ in PAGES if label)
+    foot_nav = "".join(f'<a href="{root}{s + "/" if s else ""}">{label}</a>' for s, _, label, _, _ in PAGES if label)
     common = {
-        "root": root, "slug": slug or "home", "title": esc(title), "description": esc(description),
+        "root": root, "slug": (slug or "home").replace("/", " page-"), "title": esc(title), "description": esc(description),
         "site_url": site["url"], "canonical": f'{site["url"]}/{slug + "/" if slug else ""}',
         "email": site["email"], "address": esc(site["address"]), "form": site["form"],
-        "more_videos": site["more_videos"], "version": VERSION, "nav": nav,
+        "more_videos": site["more_videos"], "version": VERSION, "nav": nav, "foot_nav": foot_nav,
         "social": "".join(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a>' for t, u in site["social"]),
         "same_as": ",".join(json.dumps(u) for _, u in site["social"]),
         "icon_prev": ICON_PREV, "icon_next": ICON_NEXT,
@@ -124,6 +205,9 @@ def render(slug, template, title, description, root, is_404=False):
         "initiators": "\n".join(person(p, root) for p in people["initiators"]),
         "advisors": "\n".join(person(p, root) for p in people["advisors"]),
         "advocates": "\n".join(f"<li><b>{esc(n)}</b><span>{esc(r)}</span></li>" for n, r in people["advocates"]),
+        "project_cards": "\n".join(project_card(p, root) for p in projects),
+        "project_cards_home": "\n".join(project_card(p, root, "h3") for p in projects),
+        **(extra or {}),
     }
     content = fill(read("templates", template + ".html"), {**common, **page})
     return fill(read("templates", "base.html"), {**common, "content": content})
@@ -143,6 +227,19 @@ shutil.copytree(os.path.join(ROOT, "src"), DIST, dirs_exist_ok=True)
 for slug, template, _, title, description in PAGES:
     write(os.path.join(slug, "index.html"), render(slug, template, title, description, "../" if slug else ""))
 
+# One page per project, from content/projects.json.
+for i, p in enumerate(projects):
+    nxt = projects[(i + 1) % len(projects)]
+    write(os.path.join("projects", p["id"], "index.html"), render(
+        "projects/" + p["id"], "project", p["name"] + " · Placemaking Bangladesh", p["summary"], "../../", extra={
+            "p_name": esc(p["name"]), "p_question": esc(p["question"]), "p_summary": esc(p["summary"]),
+            "p_hero": p["hero"], "p_hero_alt": esc(p["hero_alt"]),
+            "p_facts": "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in p["facts"]),
+            "p_body": project_body(p, "../../"),
+            "p_next_name": esc(nxt["name"]), "p_next_question": esc(nxt["question"]), "p_next_href": "../" + nxt["id"] + "/",
+            "p_next_img": nxt["hero"],
+        }))
+
 # GitHub Pages serves 404.html for any missing address, at any depth, so it uses absolute links.
 write("404.html", render("404", "404", "Page not found · Placemaking Bangladesh", "This page has moved or never existed.", "/", True))
 
@@ -152,9 +249,9 @@ write(os.path.join("home", "index.html"),
 
 today = time.strftime("%Y-%m-%d")
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-    f'  <url><loc>{site["url"]}/{s + "/" if s else ""}</loc><lastmod>{today}</lastmod></url>\n' for s, *_ in PAGES) + "</urlset>\n")
+    f'  <url><loc>{site["url"]}/{s + "/" if s else ""}</loc><lastmod>{today}</lastmod></url>\n' for s in [x[0] for x in PAGES] + ["projects/" + p["id"] for p in projects]) + "</urlset>\n")
 write("robots.txt", f'User-agent: *\nAllow: /\nSitemap: {site["url"]}/sitemap.xml\n')
 write(".nojekyll", "")
 if os.path.exists(os.path.join(ROOT, "CNAME")): shutil.copy(os.path.join(ROOT, "CNAME"), DIST)
 
-print(f"Built {len(PAGES)} pages, {len(stories)} stories, {len(posts)} posts into dist/")
+print(f"Built {len(PAGES) + len(projects)} pages, {len(stories)} stories, {len(posts)} posts into dist/")

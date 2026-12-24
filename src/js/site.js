@@ -18,6 +18,15 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); } });
   matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
 
+  // ── Projects in the menu: the arrow opens the list for keyboard and touch ──
+  $$('.nav-group').forEach(g => {
+    const more = $('.nav-more', g);
+    const set = open => { g.classList.toggle('open', open); more.setAttribute('aria-expanded', open); };
+    more.addEventListener('click', e => { e.stopPropagation(); set(!g.classList.contains('open')); });
+    document.addEventListener('click', e => { if (!g.contains(e.target)) set(false); });
+    g.addEventListener('keydown', e => { if (e.key === 'Escape') { set(false); more.focus(); } });
+  });
+
   // ── Header: always on screen. A rule under it once the page has moved, and a thin
   //    line that fills as the page is read. ──
   const head = $('.site-head'), bar = $('.read-bar');
@@ -50,7 +59,7 @@
   const rail = $('[data-rail]');
   if (rail) {
     const prev = $('[data-rail-prev]'), next = $('[data-rail-next]'), line = $('[data-rail-bar]');
-    const step = () => ($('.story', rail)?.offsetWidth || 400) + 24;
+    const step = () => (rail.firstElementChild?.offsetWidth || 400) + 24;
     const go = d => rail.scrollBy({ left: d * step(), behavior: calm ? 'auto' : 'smooth' });
     prev.onclick = () => go(-1); next.onclick = () => go(1);
     const sync = () => {
@@ -137,7 +146,7 @@
     const kinds = [
       ['rv-wipe', 'h2'],
       ['rv-clip', '.who-photo, .manifesto-photo, .golpo-poster, .post .thumb, .person .face, .involve-aside img, .feature-story .play'],
-      ['rv', '.lede, .wrap > p, .who-copy > *, .intro-copy > p, .intro-copy > a, .manifesto-body > p, .golpo-copy > p, .btns, .rail .story, .story-grid .story, .post-copy, .posts .post h3, .posts .post p, .person h3, .person p, .person .links, .partner, .roll li, .involve-form > p, .form-frame, .involve-aside > h3, .involve-aside > p'],
+      ['rv', '.lede, .wrap > p, .project-card, .work, .route li, .lenses > div, .experts li, .room .shot, .p-why-text > p, .who-copy > *, .intro-copy > p, .intro-copy > a, .manifesto-body > p, .golpo-copy > p, .btns, .rail .story, .story-grid .story, .post-copy, .posts .post h3, .posts .post p, .person h3, .person p, .person .links, .partner, .roll li, .involve-form > p, .form-frame, .involve-aside > h3, .involve-aside > p'],
     ];
     const seen = new Set(); let pending = [];
     kinds.forEach(([cls, sel]) => $$(scope).forEach(sec => $$(sel, sec).forEach(el => {
@@ -170,7 +179,7 @@
   //    main buttons lean toward it ──
   if (mouse && !calm) {
     const tag = document.createElement('div'); tag.className = 'tag'; tag.setAttribute('aria-hidden', 'true'); document.body.append(tag);
-    const label = el => el.closest('.play') ? 'Play' : el.closest('.post .thumb, .post h2 a, .post h3 a') ? 'Read' : el.closest('#wheel') ? 'Spin' : el.closest('a.partner') ? 'Visit' : '';
+    const label = el => el.closest('.play') ? 'Play' : el.closest('.post .thumb, .post h2 a, .post h3 a') ? 'Read' : el.closest('#wheel') ? 'Spin' : el.closest('.project-card, .next-project') ? 'Open' : el.closest('a.partner') ? 'Visit' : '';
     let mx = 0, my = 0, x = 0, y = 0, raf = 0, on = false;
     const follow = () => {
       x += (mx - x) * .22; y += (my - y) * .22;
@@ -193,6 +202,23 @@
       });
       b.addEventListener('pointerleave', () => { b.style.translate = ''; });
     });
+  }
+
+  // ── Project numbers count up once, when they come into view ──
+  const counts = $$('[data-count]');
+  if (counts.length && !calm && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      const el = e.target, m = el.textContent.match(/^(\d+)(.*)$/); if (!m) return;
+      const end = +m[1], tail = m[2], t0 = performance.now(), dur = 1300;
+      const tick = t => {
+        const k = clamp((t - t0) / dur), eased = 1 - Math.pow(1 - k, 4);
+        el.textContent = Math.round(end * eased) + tail;
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }), { threshold: .6 });
+    counts.forEach(c => io.observe(c));
   }
 
   // ── Home hero: the photograph leans a little away from the pointer ──

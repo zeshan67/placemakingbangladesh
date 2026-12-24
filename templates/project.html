@@ -1,0 +1,26 @@
+<section class="page-head project-head">
+  <img class="project-hero" src="{{root}}img/{{p_hero}}" alt="{{p_hero_alt}}" width="2000" height="1334" fetchpriority="high">
+  <div class="wrap">
+    <p class="crumb"><a href="{{root}}projects/">Projects</a></p>
+    <h1><span class="line"><span>{{p_name}}</span></span></h1>
+    <p class="project-ask">{{p_question}}</p>
+    <p>{{p_summary}}</p>
+    <dl class="facts">{{p_facts}}</dl>
+  </div>
+</section>
+
+{{p_body}}
+
+<section class="p-next">
+  <a class="next-project" href="{{p_next_href}}">
+    <img src="{{root}}img/{{p_next_img}}" alt="" width="2000" height="1334" loading="lazy">
+    <span class="wrap"><span class="when">Next project</span><b>{{p_next_name}}</b><span class="ask">{{p_next_question}}</span></span>
+  </a>
+</section>
+
+<section class="cta" style="background-image:url({{root}}img/banner-green.webp)">
+  <div class="wrap">
+    <h2>Bring the next one to your street.</h2>
+    <div class="btns"><a class="btn" href="{{root}}get-involved/">Get involved</a></div>
+  </div>
+</section>
