@@ -160,10 +160,11 @@ section{padding-block:var(--space)}
 .wheel{position:absolute;right:calc(clamp(70px,11vw,190px) * -1);top:50%;width:clamp(190px,34vw,520px);height:auto;max-width:none;margin-top:calc(clamp(190px,34vw,520px) / -2);will-change:transform;pointer-events:none}
 
 /* ── Home: what we do. The illustration is taller than its section and breaks both edges. ── */
-.does{padding-block:calc(var(--space) * 1.1)}
+.does{padding-block:var(--space)}
 .does .grid{align-items:center}
 .does-copy{grid-column:1 / span 6}
-.does-art{grid-column:8 / -1;margin-block:calc(var(--space) * -1.6);position:relative;z-index:3}
+/* The illustration keeps to its own section: it never climbs into the band above. */
+.does-art{grid-column:8 / -1;margin:0;position:relative}
 .does-art .frame{border-radius:6px;overflow:clip;box-shadow:0 34px 70px -34px rgba(20,33,29,.6)}
 .does-art img{width:100%;scale:1.08}
 .does-copy .step + .step{margin-top:.9em}
@@ -353,9 +354,9 @@ a.partner:hover strong{color:var(--green)}
   .intro-poster{grid-column:1 / span 7;margin-top:-88px}
   .intro-copy{grid-column:1 / -1;padding-top:40px}
   .does-copy{grid-column:1 / -1;order:2}
-  .does-art{grid-column:3 / -1;margin-block:calc(var(--space) * -1.9) 40px;order:1}
+  .does-art{order:1;margin:0 0 36px}
   .does .grid{display:flex;flex-direction:column;align-items:stretch}
-  .does-art{width:min(78%,420px);margin-left:auto}
+  .does-art{width:100%}
   .who-row{grid-template-columns:1fr}
   .who-photo{order:2;margin-right:var(--pad);aspect-ratio:4/3}
   .who-copy{padding:0 var(--pad) 48px;max-width:none}
