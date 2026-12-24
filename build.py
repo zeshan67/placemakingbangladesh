@@ -121,7 +121,7 @@ def project_body(p, root):
             f'<li><b>{esc(a)}</b><span>{esc(b)}</span></li>' for a, b in p["route"]) + '</ol></div></section>')
 
     if p.get("lenses"):
-        out.append('<section class="p-lenses sand"><div class="wrap"><h2>Three ways a place can heal</h2><div class="lenses">' + "".join(
+        out.append(f'<section class="p-lenses sand"><div class="wrap"><h2>{esc(p.get("lenses_heading", "Three ways a place can heal"))}</h2><div class="lenses">' + "".join(
             f'<div><h3>{esc(a)}</h3><p>{esc(b)}</p></div>' for a, b in p["lenses"]) + '</div></div></section>')
 
     if p.get("recording") or p.get("recording_note"):
@@ -140,20 +140,31 @@ def project_body(p, root):
                    f'<div class="wrap"><div class="rail-bar dark" aria-hidden="true"><i data-rail-bar></i></div>'
                    f'<a class="arrow-link" href="{esc(p["record"][1])}" target="_blank" rel="noopener">{esc(p["record"][0])}</a></div></section>')
 
+    if p.get("highlight"):
+        h = p["highlight"]
+        out.append(f'<section class="p-highlight"><div class="wrap grid"><div class="p-highlight-art">{img(h["image"], h["alt"], 900, 1100)}</div>'
+                   f'<div class="p-highlight-text"><h2>{esc(h["heading"])}</h2><p class="lede">{esc(h["text"][0])}</p>'
+                   + "".join(f"<p>{esc(t)}</p>" for t in h["text"][1:]) + f'<p class="by">{esc(h["by"])}</p></div></div></section>')
+
     if p.get("photos"):
         shots = "".join(f'<div class="shot">{img(f, alt)}</div>' for f, alt in p["photos"])
         text = f'<p>{esc(p["room_text"])}</p>' if p.get("room_text") else ""
-        out.append(f'<section class="p-room sand"><div class="wrap"><h2>{esc(p["room_heading"])}</h2>{text}<div class="room n{len(p["photos"])}">{shots}</div></div></section>')
+        out.append(f'<section class="p-room sand"><div class="wrap"><h2>{esc(p["room_heading"])}</h2>{text}<div class="room">{shots}</div></div></section>')
 
-    people_html = "".join(
-        f'<li>{("<span class=face>" + img(e["image"], "Portrait of " + e["name"], 400, 400) + "</span>") if e.get("image") else ""}<b>{esc(e["name"])}</b><span>{esc(e["role"])}</span></li>'
-        for e in p["experts"])
+    def expert(e):
+        face = f'<span class="face">{img(e["image"], "Portrait of " + e["name"], 400, 400)}</span>' if e.get("image") else ""
+        name = f'<a href="{esc(e["url"])}" target="_blank" rel="noopener">{esc(e["name"])}</a>' if e.get("url") else esc(e["name"])
+        about = f'<span class="about">{esc(e["about"])}</span>' if e.get("about") else ""
+        return f'<li>{face}<b>{name}</b><span class="role">{esc(e["role"])}</span><span class="place">{esc(e["place"])}</span>{about}</li>'
     intro = f'<p>{esc(p["experts_intro"])}</p>' if p.get("experts_intro") else ""
-    out.append(f'<section class="p-experts"><div class="wrap grid"><div class="p-experts-head"><h2>{esc(p["experts_heading"])}</h2>{intro}</div><ul class="experts{" faces" if p["experts"][0].get("image") else ""}">{people_html}</ul></div></section>')
+    kind = " faces" if p["experts"][0].get("image") else ""
+    out.append(f'<section class="p-experts"><div class="wrap grid"><div class="p-experts-head"><h2>{esc(p["experts_heading"])}</h2>{intro}</div><ul class="experts{kind}">' + "".join(expert(e) for e in p["experts"]) + '</ul></div></section>')
 
-    if p.get("voices"):
-        out.append(f'<section class="p-voices sand"><div class="wrap grid"><h2>{esc(p["voices_heading"])}</h2><ul class="roll">' + "".join(
-            f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in p["voices"]) + '</ul></div></section>')
+    if p.get("voices_lead"):
+        lead = "".join(f'<li>{("<i>" + esc(tag) + "</i>") if tag else ""}<b>{esc(n)}</b><span>{esc(r)}</span></li>' for n, r, tag in p["voices_lead"])
+        rest = "".join(f"<li><b>{esc(a)}</b><span>{esc(b)}</span></li>" for a, b in p.get("voices", []))
+        out.append(f'<section class="p-voices sand"><div class="wrap"><h2>{esc(p["voices_heading"])}</h2><ol class="voices-lead">{lead}</ol>'
+                   f'<h3 class="voices-more">{esc(p["voices_more_heading"])}</h3><ul class="voices-rest">{rest}</ul></div></section>')
 
     if not p.get("works"):
         out.append(f'<section class="p-record"><div class="wrap"><a class="arrow-link" href="{esc(p["record"][1])}" target="_blank" rel="noopener">{esc(p["record"][0])}</a></div></section>')

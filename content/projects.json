@@ -7,8 +7,34 @@
     "summary": "We asked photographers, illustrators and filmmakers to spend time with the rickshaw, and to show how it makes a street corner into a place.",
     "hero": "p-rickshaw-hero.webp",
     "hero_alt": "Visitors stand close to a wall of rickshaw illustrations and photographs",
-    "facts": [["When", "March to May 2026"], ["Shown at", "Bangladesh Shilpakala Academy, Dhaka"], ["With", "Claymire"]],
-    "numbers": [["120", "works sent in"], ["94%", "from people under 30"], ["3", "ways of seeing: photograph, drawing, film"]],
+    "facts": [
+      [
+        "When",
+        "March to May 2026"
+      ],
+      [
+        "Shown at",
+        "Bangladesh Shilpakala Academy, Dhaka"
+      ],
+      [
+        "With",
+        "Claymire"
+      ]
+    ],
+    "numbers": [
+      [
+        "120",
+        "works sent in"
+      ],
+      [
+        "94%",
+        "from people under 30"
+      ],
+      [
+        "3",
+        "ways of seeing: photograph, drawing, film"
+      ]
+    ],
     "why_heading": "Why the rickshaw",
     "why": [
       "In Bangladesh the rickshaw is more than transport. It sustains livelihoods, structures everyday movement, and carries a tradition of hand-painted imagery filled with cinema, humor, and longing.",
@@ -17,42 +43,145 @@
     ],
     "route_heading": "How it got here",
     "route": [
-      ["Meiji-era Japan", "The jinrikisha appears as cities modernize and dense streets ask for a new way to move."],
-      ["1870s", "It travels the trade routes to Shanghai and Hong Kong."],
-      ["1880", "Singapore, and soon after, Beijing."],
-      ["Late 1930s", "Cycle rickshaws arrive in Bangladesh and spread as Dhaka grows."],
-      ["Today", "Dhaka is one of the most rickshaw-dense cities in the world, and its rickshaws and rickshaw painting are on UNESCO’s list of intangible cultural heritage."]
+      [
+        "Meiji-era Japan",
+        "The jinrikisha appears as cities modernize and dense streets ask for a new way to move."
+      ],
+      [
+        "1870s",
+        "It travels the trade routes to Shanghai and Hong Kong."
+      ],
+      [
+        "1880",
+        "Singapore, and soon after, Beijing."
+      ],
+      [
+        "Late 1930s",
+        "Cycle rickshaws arrive in Bangladesh and spread as Dhaka grows."
+      ],
+      [
+        "Today",
+        "Dhaka is one of the most rickshaw-dense cities in the world, and its rickshaws and rickshaw painting are on UNESCO’s list of intangible cultural heritage."
+      ]
     ],
     "work_heading": "What they showed us",
     "work_intro": "Five of the works recognised by the people who guided the project.",
     "works": [
-      {"title": "A colorful day of Ronglal", "by": "Kazi Md. Tahmid", "note": "Winner, illustration", "image": "p-rickshaw-work-2.webp"},
-      {"title": "The Quiet Carrier", "by": "Apurba Das Raj", "note": "Winner, illustration", "image": "p-rickshaw-work-1.webp"},
-      {"title": "The Running Magnet", "by": "Md. Adnan Khan", "note": "Winner, illustration", "image": "p-rickshaw-work-3.webp"},
-      {"title": "Stillness", "by": "Asif Ahmad Udoy", "note": "Winner, photography", "image": "p-rickshaw-work-4.webp"},
-      {"title": "The Infinite Cycle", "by": "Ali Rafian Khan", "note": "Editor’s choice", "image": "p-rickshaw-work-5.webp"}
+      {
+        "title": "A colorful day of Ronglal",
+        "by": "Kazi Md. Tahmid",
+        "note": "Winner, illustration",
+        "image": "p-rickshaw-work-2.webp"
+      },
+      {
+        "title": "The Quiet Carrier",
+        "by": "Apurba Das Raj",
+        "note": "Winner, illustration",
+        "image": "p-rickshaw-work-1.webp"
+      },
+      {
+        "title": "The Running Magnet",
+        "by": "Md. Adnan Khan",
+        "note": "Winner, illustration",
+        "image": "p-rickshaw-work-3.webp"
+      },
+      {
+        "title": "Stillness",
+        "by": "Asif Ahmad Udoy",
+        "note": "Winner, photography",
+        "image": "p-rickshaw-work-4.webp"
+      },
+      {
+        "title": "The Infinite Cycle",
+        "by": "Ali Rafian Khan",
+        "note": "Editor’s choice",
+        "image": "p-rickshaw-work-5.webp"
+      }
     ],
     "room_heading": "In the room",
     "room_text": "The works were shown at CLAYMIRE Exhibition_2026, at Bangladesh Shilpakala Academy in Dhaka, from 15 to 17 May 2026.",
     "photos": [
-      ["p-rickshaw-room-1.webp", "Illustrations of rickshaws and street life hung in rows along a gallery wall"],
-      ["p-rickshaw-room-2.webp", "A group of visitors moves along a wall of boards, some pointing to details"],
-      ["p-rickshaw-room-3.webp", "A participant receives a presentation board for the illustration works"],
-      ["p-rickshaw-room-4.webp", "A participant smiles, holding a certificate in front of the wall of rickshaw illustrations"],
-      ["p-rickshaw-room-5.webp", "Guests talk and smile in front of the exhibited boards"]
+      [
+        "p-rickshaw-room-1.webp",
+        "Illustrations of rickshaws and street life hung in rows along a gallery wall"
+      ],
+      [
+        "p-rickshaw-room-2.webp",
+        "A group of visitors moves along a wall of boards, some pointing to details"
+      ],
+      [
+        "p-rickshaw-room-3.webp",
+        "A participant receives a presentation board for the illustration works"
+      ],
+      [
+        "p-rickshaw-room-4.webp",
+        "A participant smiles, holding a certificate in front of the wall of rickshaw illustrations"
+      ],
+      [
+        "p-rickshaw-room-5.webp",
+        "Guests talk and smile in front of the exhibited boards"
+      ],
+      [
+        "p-rickshaw-room-6.webp",
+        "Two visitors study a board closely, one with a hand raised to his chin"
+      ]
     ],
     "experts_heading": "Guided by",
     "experts_intro": "Seven practitioners in photography, illustration, writing and urban design gave their time to read, discuss and respond to the work.",
     "experts": [
-      {"name": "Andy Isaacson", "role": "Journalist. Lead Instructor, The School of the New York Times. Initiator, Rickshaw NYC. New York City, United States", "image": "p-expert-andy-isaacson.webp"},
-      {"name": "Sohel Ahmed", "role": "Photographer, International Center of Photography. New York City, United States", "image": "p-expert-sohel-ahmed.webp"},
-      {"name": "Md Noufel Sharif", "role": "Photographer. Adjunct Faculty, BUET and Bangladesh University. Dhaka, Bangladesh", "image": "p-expert-noufel-sharif.webp"},
-      {"name": "Dr. Tayana Panova", "role": "Writer and Editor, Social Life Project and Placemaking X. Inventor and Chief Research Officer, VRsano. New York City, United States", "image": "p-expert-tayana-panova.webp"},
-      {"name": "Liew Yong Kian", "role": "Artist and Educator. Lecturer, School of Media, Arts and Design, Asia Pacific University of Technology and Innovation. Kuala Lumpur, Malaysia", "image": "p-expert-liew-yong-kian.webp"},
-      {"name": "Asad Hossen", "role": "Urban Designer, Urban Illustrator and Architect, Atelier Alternative Architecture. Shenzhen, China", "image": "p-expert-asad-hossen.webp"},
-      {"name": "Athulya Aby", "role": "Architectural Writer and Researcher. Communications Manager, VK Group. Pune, India", "image": "p-expert-athulya-aby.webp"}
+      {
+        "name": "Andy Isaacson",
+        "role": "Journalist. Lead Instructor, The School of the New York Times. Initiator, Rickshaw NYC",
+        "place": "New York City, United States",
+        "url": "https://www.andyisaacson.net/",
+        "image": "p-expert-andy-isaacson.webp"
+      },
+      {
+        "name": "Sohel Ahmed",
+        "role": "Photographer, International Center of Photography",
+        "place": "New York City, United States",
+        "url": "https://sohel-ahmed.com/",
+        "image": "p-expert-sohel-ahmed.webp"
+      },
+      {
+        "name": "Md Noufel Sharif",
+        "role": "Photographer. Adjunct Faculty, BUET and Bangladesh University",
+        "place": "Dhaka, Bangladesh",
+        "url": "https://www.noufelsharif.com/",
+        "image": "p-expert-noufel-sharif.webp"
+      },
+      {
+        "name": "Dr. Tayana Panova",
+        "role": "Writer and Editor, Social Life Project and Placemaking X. Inventor and Chief Research Officer, VRsano",
+        "place": "New York City, United States",
+        "url": "https://www.linkedin.com/in/tayana-panova/",
+        "image": "p-expert-tayana-panova.webp"
+      },
+      {
+        "name": "Liew Yong Kian",
+        "role": "Artist and Educator. Lecturer, School of Media, Arts and Design, Asia Pacific University of Technology and Innovation",
+        "place": "Kuala Lumpur, Malaysia",
+        "image": "p-expert-liew-yong-kian.webp"
+      },
+      {
+        "name": "Asad Hossen",
+        "role": "Urban Designer, Urban Illustrator and Architect, Atelier Alternative Architecture",
+        "place": "Shenzhen, China",
+        "url": "https://www.behance.net/hossenworks?locale=en_US",
+        "image": "p-expert-asad-hossen.webp"
+      },
+      {
+        "name": "Athulya Aby",
+        "role": "Architectural Writer and Researcher. Communications Manager, VK Group",
+        "place": "Pune, India",
+        "url": "https://www.linkedin.com/in/athulya-aby-architecturalcommunications/",
+        "image": "p-expert-athulya-aby.webp"
+      }
     ],
-    "record": ["See every work on Claymire", "https://claymire.org/competitions/stories-on-three-wheels/results/"]
+    "record": [
+      "See every work on Claymire",
+      "https://claymire.org/competitions/stories-on-three-wheels/results/"
+    ]
   },
   {
     "id": "the-healing-space",
@@ -62,8 +191,34 @@
     "summary": "We asked young designers to pick a place that feels forgotten and imagine it as somewhere that heals: a person, a community, or the land itself.",
     "hero": "p-healing-hero.webp",
     "hero_alt": "A small group of visitors discusses one of the exhibited boards",
-    "facts": [["When", "2025"], ["Shown at", "Alliance Française de Dhaka"], ["With", "Claymire"]],
-    "numbers": [["150", "ideas sent in"], ["84%", "from people under 30"], ["3", "lenses: people, community, planet"]],
+    "facts": [
+      [
+        "When",
+        "2025"
+      ],
+      [
+        "Shown at",
+        "Alliance Française de Dhaka"
+      ],
+      [
+        "With",
+        "Claymire"
+      ]
+    ],
+    "numbers": [
+      [
+        "150",
+        "ideas sent in"
+      ],
+      [
+        "84%",
+        "from people under 30"
+      ],
+      [
+        "3",
+        "lenses: people, community, planet"
+      ]
+    ],
     "why_heading": "What does it mean for a space to heal?",
     "why": [
       "Is it a quiet rooftop that lets you breathe, the dappled light through tree leaves, or a forgotten corner that brings calm?",
@@ -71,79 +226,248 @@
       "What began as an open call became a conversation about empathy, resilience and ecological care, in the language of design."
     ],
     "lenses": [
-      ["People", "Places that offer peace, honor memories and support well-being."],
-      ["Community", "Places that spark human connection and bring neighbours back together."],
-      ["Planet", "Places that improve the ecological health of what surrounds them."]
+      [
+        "People",
+        "Places that offer peace, honor memories and support well-being."
+      ],
+      [
+        "Community",
+        "Places that spark human connection and bring neighbours back together."
+      ],
+      [
+        "Planet",
+        "Places that improve the ecological health of what surrounds them."
+      ]
     ],
     "work_heading": "What they imagined",
     "work_intro": "Six of the ideas recognised by the people who guided the project.",
     "works": [
-      {"title": "কমলার ডাকে মননের পানে", "by": "N M Shamsul Islam, Sadika Alam Sayma, Tanvir Ahamed, Omar Faruk", "note": "Excellence in community impact", "image": "p-healing-work-1.webp"},
-      {"title": "Beyond The Wall", "by": "Mariom Bentee Rahman, Amit Dutta, Jannatul Ferdous Khan Joty, MD. Shihab Pramanik", "note": "Excellence in scalable design innovation", "image": "p-healing-work-2.webp"},
-      {"title": "Haven of Wings and Whispers", "by": "Mantaka Junnurain Adrito, Mahida Rahman", "note": "Commendation", "image": "p-healing-work-3.webp"},
-      {"title": "Horizon in Bloom", "by": "Hafez Raesian, Mehrnoosh Kia", "note": "Commendation", "image": "p-healing-work-4.webp"},
-      {"title": "PAW STATION", "by": "Ashhab Haider Avro, Aysha Rahaman Shranty", "note": "Commendation", "image": "p-healing-work-5.webp"},
-      {"title": "The Social Canopy: Reclaiming Human Connection Through Shared Spaces", "by": "Md. Borhan Uddin, Abrar Shahriar Shiam", "note": "Editor’s choice", "image": "p-healing-work-6.webp"}
+      {
+        "title": "কমলার ডাকে মননের পানে",
+        "by": "N M Shamsul Islam, Sadika Alam Sayma, Tanvir Ahamed, Omar Faruk",
+        "note": "Excellence in community impact",
+        "image": "p-healing-work-1.webp"
+      },
+      {
+        "title": "Beyond The Wall",
+        "by": "Mariom Bentee Rahman, Amit Dutta, Jannatul Ferdous Khan Joty, MD. Shihab Pramanik",
+        "note": "Excellence in scalable design innovation",
+        "image": "p-healing-work-2.webp"
+      },
+      {
+        "title": "Haven of Wings and Whispers",
+        "by": "Mantaka Junnurain Adrito, Mahida Rahman",
+        "note": "Commendation",
+        "image": "p-healing-work-3.webp"
+      },
+      {
+        "title": "Horizon in Bloom",
+        "by": "Hafez Raesian, Mehrnoosh Kia",
+        "note": "Commendation",
+        "image": "p-healing-work-4.webp"
+      },
+      {
+        "title": "PAW STATION",
+        "by": "Ashhab Haider Avro, Aysha Rahaman Shranty",
+        "note": "Commendation",
+        "image": "p-healing-work-5.webp"
+      },
+      {
+        "title": "The Social Canopy: Reclaiming Human Connection Through Shared Spaces",
+        "by": "Md. Borhan Uddin, Abrar Shahriar Shiam",
+        "note": "Editor’s choice",
+        "image": "p-healing-work-6.webp"
+      }
     ],
     "room_heading": "In the room",
-    "room_text": "The ideas were shown in Echoes of A Healing Space, at La Galerie, Alliance Française de Dhaka, on 26 and 27 September 2025. Golpogari, a full-size tea stall on wheels from an earlier Claymire project, stood in the gallery beside them.",
+    "room_text": "The ideas were shown in Echoes of A Healing Space, at La Galerie, Alliance Française de Dhaka, on 26 and 27 September 2025.",
     "photos": [
-      ["p-healing-room-1.webp", "Golpogari, the built tea stall on wheels with a painted canopy, displayed at real scale in the gallery"],
-      ["p-healing-room-2.webp", "Visitors walk along a long white gallery wall hung with boards"],
-      ["p-healing-room-3.webp", "Two visitors look closely at a drawing-filled board"],
-      ["p-healing-room-4.webp", "Visitors stand reading the boards hung edge to edge on the gallery wall"],
-      ["p-healing-room-5.webp", "Guests and participants stand in a row for a group photograph"]
+      [
+        "p-healing-room-4.webp",
+        "Visitors stand reading the boards hung edge to edge on the gallery wall"
+      ],
+      [
+        "p-healing-room-2.webp",
+        "Visitors walk along a long white gallery wall hung with boards"
+      ],
+      [
+        "p-healing-room-3.webp",
+        "Two visitors look closely at a drawing-filled board"
+      ],
+      [
+        "p-healing-room-6.webp",
+        "Visitors gather in the gallery on the opening evening"
+      ],
+      [
+        "p-healing-room-7.webp",
+        "Four guests hold illustrated booklets and notebooks in front of the boards"
+      ],
+      [
+        "p-healing-room-5.webp",
+        "Guests and participants stand in a row for a group photograph"
+      ]
     ],
     "experts_heading": "Guided by",
     "experts_intro": "Two practitioners gave their time to read, discuss and respond to the ideas.",
     "experts": [
-      {"name": "Tanzil Shafique", "role": "Assistant Professor, University of Sheffield School of Architecture. Author of City of Desire: An Urban Biography of the Largest Slum in Bangladesh"},
-      {"name": "A. K. M. Saleh Ahmed Anik", "role": "Architect and academician. Faculty Member, Department of Architecture, North South University, Dhaka"}
+      {
+        "name": "Tanzil Shafique",
+        "role": "Assistant Professor, University of Sheffield School of Architecture. Author of City of Desire: An Urban Biography of the Largest Slum in Bangladesh",
+        "place": "Sheffield, United Kingdom"
+      },
+      {
+        "name": "A. K. M. Saleh Ahmed Anik",
+        "role": "Architect and academician. Faculty Member, Department of Architecture, North South University",
+        "place": "Dhaka, Bangladesh"
+      }
     ],
     "voices_heading": "Who spoke on the opening evening",
     "voices": [
-      ["M. François Chambraud", "Director, Alliance Française de Dhaka"],
-      ["Professor Dr. Khandaker Shabbir Ahmed", "Architect. Former President, Institute of Architects Bangladesh. Chief guest"],
-      ["Ashok Kormokar", "Artist"],
-      ["Ar. Saiful Haque", "Aga Khan Award-winning architect"],
-      ["Prof. Dr. Nurur Rahman Khan", "Architect and academician. Partner, TKNRK. Dean, Faculty of Science, Engineering & Technology, Bangladesh University"],
-      ["Kalpopriya Chowdhury", "Architect, Studio Dhaka"],
-      ["Nionta Ahasan and Mahir Shahriar Hussain", "Designers of Golpogari"]
+      [
+        "Ashok Kormokar",
+        "Artist"
+      ],
+      [
+        "Ar. Saiful Haque",
+        "Aga Khan Award-winning architect"
+      ],
+      [
+        "Kalpopriya Chowdhury",
+        "Architect, Studio Dhaka"
+      ],
+      [
+        "Nionta Ahasan and Mahir Shahriar Hussain",
+        "Designers of Golpogari"
+      ]
     ],
-    "record": ["See every idea on Claymire", "https://claymire.org/exhibitions/echoes-of-a-healing-space/"]
+    "record": [
+      "See every idea on Claymire",
+      "https://claymire.org/exhibitions/echoes-of-a-healing-space/"
+    ],
+    "highlight": {
+      "image": "p-golpogari.webp",
+      "alt": "Golpogari, a tea stall on wheels with a hooped canopy painted with red flowers on blue, and yellow panels painted in rickshaw-art style",
+      "heading": "Golpogari, the story cart",
+      "text": [
+        "A tea stall on wheels, built at full size and standing in the middle of the gallery.",
+        "It began as an idea in Designing the Stall, Claymire’s first project, where it was recognised for creative excellence. Futuredesh and Studio Dhaka then built it for real."
+      ],
+      "by": "Designed by Nionta Ahasan and Mahir Shahriar Hussain"
+    },
+    "voices_lead": [
+      [
+        "Professor Dr. Khandaker Shabbir Ahmed",
+        "Architect. Former President, Institute of Architects Bangladesh",
+        "Chief guest"
+      ],
+      [
+        "M. François Chambraud",
+        "Director, Alliance Française de Dhaka",
+        ""
+      ],
+      [
+        "Prof. Dr. Nurur Rahman Khan",
+        "Architect and academician. Partner, TKNRK. Dean, Faculty of Science, Engineering & Technology, Bangladesh University",
+        ""
+      ]
+    ],
+    "voices_more_heading": "Also speaking"
   },
   {
     "id": "public-talk-urban-placemaking",
     "name": "Public Talk: Urban Placemaking",
     "year": "2026",
-    "question": "The conversation, in public.",
-    "summary": "Four practitioners who work on Dhaka’s streets, water and public life sat down in a gallery full of young designers to talk about how the city makes its places.",
+    "question": "What placemaking means here.",
+    "summary": "A public talk for younger people on what placemaking is in Bangladesh: how it is already done here in a vernacular way, and how local knowledge gives the idea its context.",
     "hero": "p-talk-hero.webp",
     "hero_alt": "The gallery filled with seated and standing visitors during the talk",
-    "facts": [["When", "15 May 2026, 5:30 pm"], ["Where", "Gallery 5, Bangladesh Shilpakala Academy, Dhaka"], ["With", "Claymire and Bangladesh Shilpakala Academy"]],
+    "facts": [
+      [
+        "When",
+        "15 May 2026, 5:30 pm"
+      ],
+      [
+        "Where",
+        "Gallery 5, Bangladesh Shilpakala Academy, Dhaka"
+      ],
+      [
+        "With",
+        "Claymire and Bangladesh Shilpakala Academy"
+      ]
+    ],
     "why_heading": "Why a talk",
     "why": [
-      "An exhibition shows what people made. A talk lets them ask why it matters.",
-      "The talk opened CLAYMIRE Exhibition_2026, in the same room as the works from Stories on Three Wheels, so the audience sat among the rickshaw drawings and photographs while the panel spoke."
+      "Placemaking is often explained with examples from somewhere else. This talk started from here.",
+      "Four practitioners spoke to a room of students and young designers about work they do in Bangladesh: toilets that make markets and bus stands usable for women, cities planned for the people who live in them, architecture practised with communities, and housing shaped with the urban poor.",
+      "The point was simple. Much of what the world calls placemaking has long been done here in its own vernacular way, and local knowledge is what makes the idea fit."
     ],
     "experts_heading": "Who spoke",
     "experts_intro": "",
     "experts": [
-      {"name": "Farhana Rashid", "role": "Founder and CEO, Bhumijo"},
-      {"name": "Farzana Islam Toma", "role": "Consultant, Sustainable City Program, World Resource Institute"},
-      {"name": "S. M. Rumman Mashrur Chowdhury", "role": "Assistant Professor, Department of Architecture, UAP. Architect. Partner, Plural Works and Chorcha Sthapatijog"},
-      {"name": "Humayra Anan", "role": "Assistant Professor, Department of Architecture, DUET"}
+      {
+        "name": "Farhana Rashid",
+        "role": "Founder and CEO, Bhumijo",
+        "place": "Dhaka, Bangladesh",
+        "url": "https://bhumijo.com/",
+        "about": "Bhumijo builds and runs hygienic, inclusive public toilets in kitchen markets, transport hubs, hospitals and tourist spots, so that women and people with disabilities can stay out in the city."
+      },
+      {
+        "name": "Farzana Islam Toma",
+        "role": "Consultant, Sustainable City Program, World Resource Institute",
+        "place": "Dhaka, Bangladesh",
+        "url": "https://www.wri.org/cities",
+        "about": "WRI’s cities work is about building cities that are good for people, nature and the climate."
+      },
+      {
+        "name": "S. M. Rumman Mashrur Chowdhury",
+        "role": "Assistant Professor, Department of Architecture, UAP. Architect. Partner, Plural Works and Chorcha Sthapatijog",
+        "place": "Dhaka, Bangladesh",
+        "url": "https://www.facebook.com/Chorcha.Sthapatijog/"
+      },
+      {
+        "name": "Humayra Anan",
+        "role": "Assistant Professor, Department of Architecture, DUET",
+        "place": "Gazipur, Bangladesh",
+        "url": "https://profile.duet.ac.bd/u/anan0302",
+        "about": "Began as a community architect with POCAA. Works on community-led development, housing for the urban poor, climate resilience and the documentation of vernacular architecture."
+      }
     ],
     "room_heading": "In the room",
     "room_text": "",
     "photos": [
-      ["p-talk-room-1.webp", "Four speakers seated in front of the talk poster"],
-      ["p-talk-room-2.webp", "The panel seated at one end of the gallery, the audience in rows facing them"],
-      ["p-talk-room-3.webp", "A speaker holds a microphone and a notebook while the panellist beside her listens"],
-      ["p-talk-room-4.webp", "Audience members seated close together in the gallery"]
+      [
+        "p-talk-room-1.webp",
+        "Four speakers seated in front of the talk poster"
+      ],
+      [
+        "p-talk-room-3.webp",
+        "A speaker holds a microphone and a notebook while the panellist beside her listens"
+      ],
+      [
+        "p-talk-room-4.webp",
+        "Audience members seated close together in the gallery"
+      ]
     ],
     "recording": "",
     "recording_note": "A recording of the talk will be added here when it is ready.",
-    "record": ["See the talk on Claymire", "https://claymire.org/dialogue/"]
+    "record": [
+      "See the talk on Claymire",
+      "https://claymire.org/dialogue/"
+    ],
+    "lenses_heading": "What the talk set out to do",
+    "lenses": [
+      [
+        "Explain it",
+        "Say plainly what placemaking is in the context of Bangladesh, for people meeting the idea for the first time."
+      ],
+      [
+        "Show how it is done here",
+        "Look at how these ideas are already carried out in a vernacular manner, in markets, lanes and settlements."
+      ],
+      [
+        "Start from local knowledge",
+        "Show how what people here already know helped put the idea in context."
+      ]
+    ]
   }
 ]

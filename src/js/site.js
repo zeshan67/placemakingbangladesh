@@ -146,7 +146,7 @@
     const kinds = [
       ['rv-wipe', 'h2'],
       ['rv-clip', '.who-photo, .manifesto-photo, .golpo-poster, .post .thumb, .person .face, .involve-aside img, .feature-story .play'],
-      ['rv', '.lede, .wrap > p, .project-card, .work, .route li, .lenses > div, .experts li, .room .shot, .p-why-text > p, .who-copy > *, .intro-copy > p, .intro-copy > a, .manifesto-body > p, .golpo-copy > p, .btns, .rail .story, .story-grid .story, .post-copy, .posts .post h3, .posts .post p, .person h3, .person p, .person .links, .partner, .roll li, .involve-form > p, .form-frame, .involve-aside > h3, .involve-aside > p'],
+      ['rv', '.lede, .wrap > p, .project-card, .work, .route li, .lenses > div, .experts li, .room .shot, .voices-lead li, .voices-rest li, .p-highlight-text > *, .p-why-text > p, .who-copy > *, .intro-copy > p, .intro-copy > a, .manifesto-body > p, .golpo-copy > p, .btns, .rail .story, .story-grid .story, .post-copy, .posts .post h3, .posts .post p, .person h3, .person p, .person .links, .partner, .roll li, .involve-form > p, .form-frame, .involve-aside > h3, .involve-aside > p'],
     ];
     const seen = new Set(); let pending = [];
     kinds.forEach(([cls, sel]) => $$(scope).forEach(sec => $$(sel, sec).forEach(el => {
@@ -179,7 +179,7 @@
   //    main buttons lean toward it ──
   if (mouse && !calm) {
     const tag = document.createElement('div'); tag.className = 'tag'; tag.setAttribute('aria-hidden', 'true'); document.body.append(tag);
-    const label = el => el.closest('.play') ? 'Play' : el.closest('.post .thumb, .post h2 a, .post h3 a') ? 'Read' : el.closest('#wheel') ? 'Spin' : el.closest('.project-card, .next-project') ? 'Open' : el.closest('a.partner') ? 'Visit' : '';
+    const label = el => el.closest('.play') ? 'Play' : el.closest('.post .thumb, .post h2 a, .post h3 a') ? 'Read' : el.closest('#wheel') ? 'Spin' : el.closest('.project-card') ? 'Open' : el.closest('a.partner') ? 'Visit' : '';
     let mx = 0, my = 0, x = 0, y = 0, raf = 0, on = false;
     const follow = () => {
       x += (mx - x) * .22; y += (my - y) * .22;
