@@ -10,6 +10,12 @@
   --head-h:76px;
 }
 @view-transition{navigation:auto}
+/* Moving between pages: the header stays put, the old page drops back, the new one rises. */
+.site-head{view-transition-name:head}
+@keyframes vt-out{to{opacity:0;transform:translateY(-14px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(26px)}}
+::view-transition-old(root){animation:vt-out .22s ease-in both}
+::view-transition-new(root){animation:vt-in .5s cubic-bezier(.2,.8,.2,1) .12s both}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--head-h);scrollbar-color:var(--green) var(--paper)}
 body{background:var(--paper);color:var(--ink);font-family:Epilogue,system-ui,sans-serif;font-size:18px;line-height:1.6;caret-color:var(--red);overflow-x:clip}
@@ -43,7 +49,7 @@ section{padding-block:var(--space)}
 
 /* ── Buttons and links ── */
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,3vw,40px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;font-family:Sora,sans-serif;font-weight:600;font-size:16px;line-height:1.2;text-decoration:none;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;font-family:Sora,sans-serif;font-weight:600;font-size:16px;line-height:1.2;text-decoration:none;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease),translate .35s var(--ease)}
 .btn:hover{background:var(--red-press);border-color:var(--red-press);transform:translateY(-2px)}
 .btn:active{transform:translateY(0) scale(.98)}
 .btn.small{min-height:44px;padding:10px 20px;font-size:15px}
@@ -79,8 +85,7 @@ section{padding-block:var(--space)}
   .menu-btn[aria-expanded=true] .l3{transform:translateY(-5px) rotate(-45deg)}
   .brand{position:relative;z-index:2;margin-right:auto}
   /* The held band on smaller screens: the wheel moves to the bottom corner, clear of the word. */
-  .js .place-slot{height:clamp(58px,13.4vw,124px)}
-  .js .place-word{font-size:clamp(44px,10.6vw,100px)}
+  .js .place-text{max-width:none}
   .js .wheel{top:auto;bottom:-9%;margin-top:0;width:min(64vw,430px);right:-17vw}
   .place-stick > .wrap{position:relative;z-index:1}
   /* The one action stays a thumb's reach away on phones and tablets. */
@@ -112,13 +117,13 @@ section{padding-block:var(--space)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,56,44,0) 30%,rgba(6,56,44,.72) 100%);pointer-events:none}
 .hero .wrap{position:relative;z-index:1;min-height:min(calc(100svh - var(--head-h)),880px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:80px;padding-bottom:clamp(96px,12vw,190px)}
 .hero h1{max-width:9.5em}
-.hero .line{display:block;overflow:clip;padding-bottom:.08em;margin-bottom:-.08em}
-.hero .line > span{display:block}
+.line{display:block;overflow:clip;padding-bottom:.12em;margin-bottom:-.12em}
+.line > span{display:block}
 /* The headline rises once on load. Pure CSS, so it never waits on a script. */
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
 @keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes settle{from{transform:scale(1.07)}to{transform:none}}
-.hero .line > span{animation:rise .95s var(--ease) both}
+.line > span{animation:rise .95s var(--ease) both}
 .hero .line:nth-child(2) > span{animation-delay:.09s}
 .hero .line:nth-child(3) > span{animation-delay:.18s}
 .hero-foot{animation:arrive .8s var(--ease) .45s both}
@@ -142,16 +147,18 @@ section{padding-block:var(--space)}
   .js .place{padding-block:0;height:calc(100svh - var(--head-h) + var(--steps) * 42svh)}
   .js .place-stick{position:sticky;top:var(--head-h);height:calc(100svh - var(--head-h));display:flex;flex-direction:column;justify-content:center}
   .js .place-stick > .wrap{width:100%}
-  .js .place-slot{height:clamp(70px,15.4vw,246px)}
-  .js .place-word{font-size:clamp(52px,12.6vw,200px)}
-  .js .wheel{width:clamp(210px,40vw,640px);margin-top:calc(clamp(210px,40vw,640px) / -2);right:calc(clamp(80px,13vw,230px) * -1)}
+  /* The word is sized from the room it has, so it always stops short of the wheel. */
+  .js .place-text{container-type:inline-size;max-width:calc(76vw - var(--pad) * 2)}
+  .js .place-slot{height:auto;font-size:min(190px,15.4cqw)}
+  .js .place-word{font-size:1em}
+  .js .wheel{width:clamp(200px,34vw,560px);margin-top:calc(clamp(200px,34vw,560px) / -2);right:calc(clamp(70px,12vw,200px) * -1);pointer-events:auto;cursor:pointer}
 }
 .place-ticks{display:none}
-.js .place-ticks{display:flex;gap:6px;margin-top:clamp(20px,3vw,40px);max-width:min(420px,70%)}
-.place-ticks button{flex:1;height:44px;padding:0;border:0;background:none;cursor:pointer;position:relative}
-.place-ticks button::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:color-mix(in srgb,var(--green) 22%,transparent);transition:background .3s,height .3s var(--ease),margin .3s var(--ease)}
-.place-ticks button:hover::before{background:color-mix(in srgb,var(--green) 55%,transparent)}
-.place-ticks button[aria-current]::before{background:var(--green);height:8px;margin-top:-4px}
+.js .place-ticks{display:flex;gap:2px;margin-top:clamp(14px,2vw,26px);margin-left:-8px}
+.place-ticks button{width:26px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.place-ticks button::before{content:"";width:6px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:width .35s var(--ease),background .3s}
+.place-ticks button:hover::before{background:color-mix(in srgb,var(--ink) 50%,transparent)}
+.place-ticks button[aria-current]::before{width:18px;background:var(--green)}
 @media (prefers-reduced-motion:reduce){.js .place-ticks{display:none}}
 .place-lead{font-family:Sora,sans-serif;font-weight:600;font-size:clamp(22px,3.4vw,44px);letter-spacing:-.02em}
 .place-slot{height:clamp(62px,13.6vw,196px);overflow:clip;margin-top:clamp(2px,.6vw,10px)}
@@ -165,7 +172,21 @@ section{padding-block:var(--space)}
 .does-copy{grid-column:1 / span 6}
 .does-art{grid-column:8 / -1;margin-block:calc(var(--space) * -1.6);position:relative;z-index:3}
 .does-art .frame{border-radius:6px;overflow:clip;box-shadow:0 34px 70px -34px rgba(20,33,29,.6)}
-.does-art img{width:100%;scale:1.08}
+.does-art img{width:100%}
+/* On a computer the illustration stays in view while the text scrolls past it, and it
+   moves in on the part each paragraph is about. */
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+  .js .does{padding-block:var(--space)}
+  .js .does .grid{align-items:start}
+  .js .does-art{position:sticky;top:calc(var(--head-h) + 5svh);margin-block:0}
+  .js .does-art .frame{max-height:calc(100svh - var(--head-h) - 14svh);aspect-ratio:605/822;margin-inline:auto}
+  .js .does-art img{height:100%;object-fit:cover;transform:scale(var(--z,1)) translate(var(--x,0%),var(--y,0%));transition:transform 1.3s var(--ease);will-change:transform}
+  .js .does-copy .step{min-height:62svh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .5s}
+  .js .does-copy .step:first-child{min-height:50svh;justify-content:flex-start}
+  .js .does-copy .step.on{opacity:1}
+  .js .does-copy .step p{font-size:clamp(20px,1.7vw,24px);line-height:1.45;max-width:30ch}
+}
+.does-copy .step + .step{margin-top:.9em}
 figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
 
 /* ── Home: who ── */
@@ -227,8 +248,7 @@ a.partner:hover strong{color:var(--green)}
 .page-head .wrap{padding-top:clamp(88px,13vw,200px);padding-bottom:clamp(36px,5vw,72px)}
 .page-head h1{font-size:clamp(48px,9vw,136px)}
 .page-head p{margin-top:clamp(14px,2vw,28px);font-size:clamp(18px,1.8vw,24px);line-height:1.45;max-width:44ch;color:#F3F8F5}
-.page-head h1{animation:arrive .9s var(--ease) both}
-.page-head p,.page-head .btns{animation:arrive .8s var(--ease) .18s both}
+.page-head p,.page-head .btns{animation:arrive .8s var(--ease) .3s both}
 .page-head.light{color:var(--ink)}
 .page-head.light h1{color:var(--green)}
 .page-head.light p{color:var(--muted)}
@@ -332,6 +352,18 @@ a.partner:hover strong{color:var(--green)}
 .site-foot a:hover{color:#FFB9B5}
 .credits{margin-top:20px;font-size:14px;color:#8FA199;max-width:none}
 
+/* ── Things arrive as they come into view (only with script and motion allowed) ── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv-wipe{clip-path:inset(0 0 100% 0);transform:translateY(.35em);transition:clip-path .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.rv-wipe.in{clip-path:inset(-.2em -.1em -.2em -.1em);transform:none}
+.rv-clip{clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--ease) var(--d,0s)}
+.rv-clip.in{clip-path:inset(0)}
+
+/* A small label follows the pointer over things that open. */
+.tag{position:fixed;left:0;top:0;z-index:70;pointer-events:none;padding:9px 16px;border-radius:99px;background:var(--ink);color:var(--paper);font-family:Sora,sans-serif;font-weight:600;font-size:13px;white-space:nowrap;opacity:0;scale:.6;transition:opacity .2s,scale .3s var(--ease)}
+.tag.on{opacity:1;scale:1}
+
 /* ── Smaller screens ── */
 @media (max-width:900px){
   :root{--head-h:68px}
@@ -406,7 +438,6 @@ a.partner:hover strong{color:var(--green)}
   .btns .btn{width:100%}
   .partner-row{grid-template-columns:1fr}
   .foot-top{flex-direction:column;align-items:flex-start}
-  .js .place-ticks{max-width:none;margin-right:28%}
 }
 @media (max-width:359px){.head-cta{display:none}}
 

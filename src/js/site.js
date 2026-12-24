@@ -132,6 +132,87 @@
       wheel.style.transform = 'rotate(' + angle.toFixed(2) + 'deg)';
       requestAnimationFrame(spin);
     };
+    // A click or tap gives the wheel a shove.
+    wheel.addEventListener('pointerdown', () => { speed += 16; });
+  }
+
+  // ── What we do: the illustration stays in view and moves in on the part each
+  //    paragraph is about ──
+  const art = $('[data-story-art]'), steps = $$('.does-copy .step');
+  if (art && steps.length && !calm && matchMedia('(min-width: 901px)').matches) {
+    const look = el => {
+      steps.forEach(s => s.classList.toggle('on', s === el));
+      const [z, x, y] = el.dataset.view.split(' ');
+      art.style.setProperty('--z', z); art.style.setProperty('--x', x + '%'); art.style.setProperty('--y', y + '%');
+    };
+    look(steps[0]);
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && look(e.target)), { rootMargin: '-46% 0px -46% 0px' });
+    steps.forEach(s => io.observe(s));
+  } else steps.forEach(s => s.classList.add('on'));
+
+  // ── Things arrive as they come into view: headings wipe up, pictures open, text and
+  //    cards rise one after another ──
+  if (!calm) {
+    const scope = 'main > section:not(.hero):not(.page-head):not(.place)';
+    const kinds = [
+      ['rv-wipe', 'h2'],
+      ['rv-clip', '.who-photo, .manifesto-photo, .golpo-poster, .post .thumb, .person .face, .involve-aside img, .feature-story .play'],
+      ['rv', '.lede, .wrap > p, .who-copy > *, .intro-copy > p, .intro-copy > a, .manifesto-body > p, .golpo-copy > p, .btns, .rail .story, .story-grid .story, .post-copy, .posts .post h3, .posts .post p, .person h3, .person p, .person .links, .partner, .roll li, .involve-form > p, .form-frame, .involve-aside > h3, .involve-aside > p'],
+    ];
+    const seen = new Set(); let pending = [];
+    kinds.forEach(([cls, sel]) => $$(scope).forEach(sec => $$(sel, sec).forEach(el => {
+      if (seen.has(el) || el.closest('[data-fill], .does-copy, .tea') || el.matches('[data-fill], .sr')) return;
+      seen.add(el);
+      const order = [...el.parentElement.children].filter(c => seen.has(c)).length - 1;
+      el.style.setProperty('--d', Math.min(order, 5) * 70 + 'ms');
+      el.classList.add(cls); pending.push(el);
+    })));
+    // Anything at or above the lower edge of the screen has arrived, however the
+    // visitor got there (scrolling, a jump, the back button).
+    let queued = false;
+    const sweep = () => {
+      queued = false;
+      const line = innerHeight * .92;
+      pending = pending.filter(el => {
+        if (el.getBoundingClientRect().top > line) return true;
+        el.classList.add('in');
+        // Hand the element back to its own hover transitions once it has arrived.
+        setTimeout(() => el.classList.remove('rv', 'rv-wipe', 'rv-clip', 'in'), 1700);
+        return false;
+      });
+    };
+    const ask = () => { if (!queued && pending.length) { queued = true; requestAnimationFrame(sweep); } };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); ask();
+    if (rail) rail.addEventListener('scroll', ask, { passive: true });
+  }
+
+  // ── With a mouse: a small label follows the pointer over things that open, and the
+  //    main buttons lean toward it ──
+  if (mouse && !calm) {
+    const tag = document.createElement('div'); tag.className = 'tag'; tag.setAttribute('aria-hidden', 'true'); document.body.append(tag);
+    const label = el => el.closest('.play') ? 'Play' : el.closest('.post .thumb, .post h2 a, .post h3 a') ? 'Read' : el.closest('#wheel') ? 'Spin' : el.closest('a.partner') ? 'Visit' : '';
+    let mx = 0, my = 0, x = 0, y = 0, raf = 0, on = false;
+    const follow = () => {
+      x += (mx - x) * .22; y += (my - y) * .22;
+      tag.style.transform = 'translate(' + (x + 16).toFixed(1) + 'px,' + (y + 18).toFixed(1) + 'px)';
+      raf = on ? requestAnimationFrame(follow) : 0;
+    };
+    addEventListener('pointermove', e => {
+      mx = e.clientX; my = e.clientY;
+      const text = e.target.closest ? label(e.target) : '';
+      if (text) { if (!on) { x = mx; y = my; } tag.textContent = text; }
+      on = !!text; tag.classList.toggle('on', on);
+      if (on && !raf) raf = requestAnimationFrame(follow);
+    }, { passive: true });
+    addEventListener('scroll', () => { on = false; tag.classList.remove('on'); }, { passive: true });
+
+    $$('.hero .btn, .cta .btn, .page-head .btn').forEach(b => {
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.translate = ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * .28).toFixed(1) + 'px';
+      });
+      b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+    });
   }
 
   // ── Home hero: the photograph leans a little away from the pointer ──
@@ -160,8 +241,9 @@
   if (hero) {
     gsap.to('.hero-photo img', { yPercent: 10, scale: 1.06, ease: 'none',
       scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero h1', { y: -46, ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    // The three lines of the headline slide apart as the hero leaves.
+    $$('.hero h1 .line').forEach((line, i) => gsap.to(line, { x: [-70, 110, -30][i] || 0, y: -40, ease: 'none',
+      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } }));
     gsap.from('.intro-poster', { y: 70, ease: 'none',
       scrollTrigger: { trigger: '.intro', start: 'top bottom', end: 'top 45%', scrub: .5 } });
   }

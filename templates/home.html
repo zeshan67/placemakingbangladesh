@@ -29,13 +29,13 @@
 
 <section class="place sand" aria-label="A place can be" data-place style="--steps:{{place_count}}">
   <div class="place-stick">
-    <div class="wrap">
+    <div class="wrap"><div class="place-text">
       <p class="place-lead">A place can be</p>
       <div class="place-slot" aria-hidden="true"><div class="place-word" id="place-word">{{place_first}}</div></div>
       <p class="place-gloss" id="place-gloss" aria-hidden="true">{{place_first_gloss}}</p>
       <div class="place-ticks" role="group" aria-label="Jump to a place">{{place_ticks}}</div>
       <p class="sr">{{place_sentence}}</p>
-    </div>
+    </div></div>
     <img class="wheel" id="wheel" src="{{root}}img/wheel.webp" alt="" width="900" height="900" loading="lazy">
   </div>
   <script type="application/json" id="places">{{places_json}}</script>
@@ -44,14 +44,20 @@
 <section class="does">
   <div class="wrap grid">
     <div class="does-copy">
-      <h2>What Does Placemaking Bangladesh Do?</h2>
-      <p class="lede">Placemaking Bangladesh identifies the barriers to accessible, inclusive public spaces and works collectively to address them.</p>
-      <p>Through knowledge sharing, community dialogues, collaborative design, and cultural programming, we activate neglected spaces, raise global awareness, and influence urban decision-making.</p>
-      <p>From seminars to street exhibitions, idea competitions to on-ground projects, we believe better spaces begin with engaged people.</p>
-      <a class="arrow-link" href="https://www.claymire.site/a-healing-space" target="_blank" rel="noopener">Know more about our project in motion</a>
+      <div class="step" data-view="1 0 0">
+        <h2>What Does Placemaking Bangladesh Do?</h2>
+        <p class="lede">Placemaking Bangladesh identifies the barriers to accessible, inclusive public spaces and works collectively to address them.</p>
+      </div>
+      <div class="step" data-view="1.75 -17 19">
+        <p>Through knowledge sharing, community dialogues, collaborative design, and cultural programming, we activate neglected spaces, raise global awareness, and influence urban decision-making.</p>
+      </div>
+      <div class="step" data-view="1.6 9 -14">
+        <p>From seminars to street exhibitions, idea competitions to on-ground projects, we believe better spaces begin with engaged people.</p>
+        <a class="arrow-link" href="https://www.claymire.site/a-healing-space" target="_blank" rel="noopener">Know more about our project in motion</a>
+      </div>
     </div>
     <figure class="does-art">
-      <div class="frame"><img data-parallax src="{{root}}img/illustration-kazi-md-tahmid.webp" alt="Illustration in rickshaw-art colours: pullers riding, resting and waiting among painted rickshaw hoods, a tea stall and a rickshaw garage, on a deep red ground" width="605" height="822" loading="lazy"></div>
+      <div class="frame"><img data-story-art src="{{root}}img/illustration-kazi-md-tahmid.webp" alt="Illustration in rickshaw-art colours: pullers riding, resting and waiting among painted rickshaw hoods, a tea stall and a rickshaw garage, on a deep red ground" width="605" height="822" loading="lazy"></div>
       <figcaption>Kazi Md. Tahmid, Stories on Three Wheels, 2026</figcaption>
     </figure>
   </div>
