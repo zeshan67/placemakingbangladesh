@@ -89,31 +89,25 @@
     }
   }
 
-  // ── "A place can be": the band holds still while the page scrolls through the places.
-  //    The visitor's own scrolling changes the word and pushes the wheel. Plain script,
-  //    so it works even if the animation library fails to load. ──
+  // ── "A place can be": the places change by themselves while the band is on screen.
+  //    The dots pick one. Nothing here holds or lengthens the page. ──
   const place = $('[data-place]');
   if (place && !calm) {
     const word = $('#place-word'), gloss = $('#place-gloss'), wheel = $('#wheel');
     const places = JSON.parse($('#places').textContent), ticks = $$('[data-place-i]', place);
     const n = places.length;
-    let cur = 0;
+    let cur = 0, timer = 0, visible = false;
     const show = i => {
       if (i === cur) return;
-      const dir = i > cur ? 1 : -1; cur = i;
+      cur = i;
       word.textContent = places[i][0]; gloss.textContent = places[i][1];
       ticks.forEach((t, k) => k === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
       word.getAnimations().forEach(a => a.cancel());
-      word.animate([{ transform: 'translateY(' + dir * 105 + '%)' }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.2,.8,.2,1)' });
-      gloss.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
+      word.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      gloss.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
     };
-    const travel = () => place.offsetHeight - $('.place-stick', place).offsetHeight;
-    const progress = () => clamp((headH() - place.getBoundingClientRect().top) / Math.max(1, travel()));
-    addEventListener('scroll', () => show(Math.min(n - 1, Math.floor(progress() * n))), { passive: true });
-    ticks.forEach((t, i) => t.addEventListener('click', () => {
-      const top = place.getBoundingClientRect().top + scrollY - headH() + ((i + .5) / n) * travel();
-      scrollTo({ top, behavior: 'smooth' });
-    }));
+    const wait = ms => { clearTimeout(timer); if (visible) timer = setTimeout(() => { show((cur + 1) % n); wait(2600); }, ms); };
+    ticks.forEach((t, i) => t.addEventListener('click', () => { show(i); wait(7000); }));   // a chosen place stays a while
 
     // The wheel: scrolling pushes it, and when the page stops it coasts down to a slow
     // idle turn instead of stopping dead, like a wheel with slack in its bearings.
@@ -121,7 +115,7 @@
     const PUSH = 0.16;     // degrees per pixel scrolled
     const DRAG = 0.045;    // how quickly it gives up speed (smaller = longer coast)
     let angle = 0, speed = 0, lastY = scrollY, lastT = 0, onScreen = false;
-    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; lastY = scrollY; lastT = 0; if (onScreen) requestAnimationFrame(spin); }).observe(place);
+    new IntersectionObserver(([e]) => { onScreen = visible = e.isIntersecting; lastY = scrollY; lastT = 0; if (onScreen) { requestAnimationFrame(spin); wait(1800); } else clearTimeout(timer); }).observe(place);
     const spin = t => {
       if (!onScreen) return;
       const delta = lastT ? Math.min(64, t - lastT) : 16.67; lastT = t;
@@ -135,20 +129,6 @@
     // A click or tap gives the wheel a shove.
     wheel.addEventListener('pointerdown', () => { speed += 16; });
   }
-
-  // ── What we do: the illustration stays in view and moves in on the part each
-  //    paragraph is about ──
-  const art = $('[data-story-art]'), steps = $$('.does-copy .step');
-  if (art && steps.length && !calm && matchMedia('(min-width: 901px)').matches) {
-    const look = el => {
-      steps.forEach(s => s.classList.toggle('on', s === el));
-      const [z, x, y] = el.dataset.view.split(' ');
-      art.style.setProperty('--z', z); art.style.setProperty('--x', x + '%'); art.style.setProperty('--y', y + '%');
-    };
-    look(steps[0]);
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && look(e.target)), { rootMargin: '-46% 0px -46% 0px' });
-    steps.forEach(s => io.observe(s));
-  } else steps.forEach(s => s.classList.add('on'));
 
   // ── Things arrive as they come into view: headings wipe up, pictures open, text and
   //    cards rise one after another ──
@@ -247,6 +227,12 @@
     gsap.from('.intro-poster', { y: 70, ease: 'none',
       scrollTrigger: { trigger: '.intro', start: 'top bottom', end: 'top 45%', scrub: .5 } });
   }
+
+  // ── What we do: the illustration slowly moves in and travels down as the section
+  //    passes, so the reader sees more of its detail. It adds no scrolling. ──
+  const art = $('[data-story-art]');
+  if (art) gsap.fromTo(art, { scale: 1.06, yPercent: 7 }, { scale: 1.5, yPercent: -12, ease: 'none',
+    scrollTrigger: { trigger: art.closest('figure'), start: 'top bottom', end: 'bottom top', scrub: .6 } });
 
   // ── Photographs move a little slower than the page ──
   $$('[data-parallax]').forEach(img => {

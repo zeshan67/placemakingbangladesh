@@ -84,9 +84,6 @@ section{padding-block:var(--space)}
   .menu-btn[aria-expanded=true] .l2{opacity:0}
   .menu-btn[aria-expanded=true] .l3{transform:translateY(-5px) rotate(-45deg)}
   .brand{position:relative;z-index:2;margin-right:auto}
-  /* The held band on smaller screens: the wheel moves to the bottom corner, clear of the word. */
-  .js .place-text{max-width:none}
-  .js .wheel{top:auto;bottom:-9%;margin-top:0;width:min(64vw,430px);right:-17vw}
   .place-stick > .wrap{position:relative;z-index:1}
   /* The one action stays a thumb's reach away on phones and tablets. */
   .head-cta{display:inline-flex;position:relative;z-index:2;min-height:40px;padding:6px 14px;font-size:13.5px;border-width:1.5px}
@@ -141,14 +138,10 @@ section{padding-block:var(--space)}
 /* ── Home: a place can be ── */
 .place{position:relative;overflow:clip}
 .place-stick{position:relative}
-/* With script and motion allowed, the band holds still for a few screens while the page
-   scrolls through the places: the visitor's own scrolling changes the word. */
+/* With script, the places change by themselves and the dots pick one. Nothing holds the page. */
 @media (prefers-reduced-motion:no-preference){
-  .js .place{padding-block:0;height:calc(100svh - var(--head-h) + var(--steps) * 42svh)}
-  .js .place-stick{position:sticky;top:var(--head-h);height:calc(100svh - var(--head-h));display:flex;flex-direction:column;justify-content:center}
-  .js .place-stick > .wrap{width:100%}
   /* The word is sized from the room it has, so it always stops short of the wheel. */
-  .js .place-text{container-type:inline-size;max-width:calc(76vw - var(--pad) * 2)}
+  .js .place-text{container-type:inline-size;max-width:calc(66vw - var(--pad) * 2)}
   .js .place-slot{height:auto;font-size:min(190px,15.4cqw)}
   .js .place-word{font-size:1em}
   .js .wheel{width:clamp(200px,34vw,560px);margin-top:calc(clamp(200px,34vw,560px) / -2);right:calc(clamp(70px,12vw,200px) * -1);pointer-events:auto;cursor:pointer}
@@ -172,20 +165,7 @@ section{padding-block:var(--space)}
 .does-copy{grid-column:1 / span 6}
 .does-art{grid-column:8 / -1;margin-block:calc(var(--space) * -1.6);position:relative;z-index:3}
 .does-art .frame{border-radius:6px;overflow:clip;box-shadow:0 34px 70px -34px rgba(20,33,29,.6)}
-.does-art img{width:100%}
-/* On a computer the illustration stays in view while the text scrolls past it, and it
-   moves in on the part each paragraph is about. */
-@media (min-width:901px) and (prefers-reduced-motion:no-preference){
-  .js .does{padding-block:var(--space)}
-  .js .does .grid{align-items:start}
-  .js .does-art{position:sticky;top:calc(var(--head-h) + 5svh);margin-block:0}
-  .js .does-art .frame{max-height:calc(100svh - var(--head-h) - 14svh);aspect-ratio:605/822;margin-inline:auto}
-  .js .does-art img{height:100%;object-fit:cover;transform:scale(var(--z,1)) translate(var(--x,0%),var(--y,0%));transition:transform 1.3s var(--ease);will-change:transform}
-  .js .does-copy .step{min-height:62svh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .5s}
-  .js .does-copy .step:first-child{min-height:50svh;justify-content:flex-start}
-  .js .does-copy .step.on{opacity:1}
-  .js .does-copy .step p{font-size:clamp(20px,1.7vw,24px);line-height:1.45;max-width:30ch}
-}
+.does-art img{width:100%;scale:1.08}
 .does-copy .step + .step{margin-top:.9em}
 figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
 
