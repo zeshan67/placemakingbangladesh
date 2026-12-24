@@ -113,7 +113,8 @@ def project_body(p, root):
         out.append('<section class="p-numbers deep"><div class="wrap"><dl>' + "".join(
             f'<div><dt data-count>{esc(n)}</dt><dd>{esc(t)}</dd></div>' for n, t in p["numbers"]) + '</dl></div></section>')
 
-    out.append(f'<section class="p-why"><div class="wrap grid"><h2>{esc(p["why_heading"])}</h2><div class="p-why-text">'
+    poster = f'<div class="p-poster">{img(*p["poster"])}</div>' if p.get("poster") else ""
+    out.append(f'<section class="p-why"><div class="wrap grid"><div class="p-why-head"><h2>{esc(p["why_heading"])}</h2>{poster}</div><div class="p-why-text">'
                + f'<p class="lede">{esc(p["why"][0])}</p>' + "".join(f"<p>{esc(t)}</p>" for t in p["why"][1:]) + '</div></div></section>')
 
     if p.get("route"):

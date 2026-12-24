@@ -161,7 +161,8 @@
         "name": "Liew Yong Kian",
         "role": "Artist and Educator. Lecturer, School of Media, Arts and Design, Asia Pacific University of Technology and Innovation",
         "place": "Kuala Lumpur, Malaysia",
-        "image": "p-expert-liew-yong-kian.webp"
+        "image": "p-expert-liew-yong-kian.webp",
+        "url": "https://www.instagram.com/kianyong7/"
       },
       {
         "name": "Asad Hossen",
@@ -181,6 +182,12 @@
     "record": [
       "See every work on Claymire",
       "https://claymire.org/competitions/stories-on-three-wheels/results/"
+    ],
+    "poster": [
+      "p-rickshaw-poster.webp",
+      "Poster for Stories on Three Wheels: a rickshaw puller under a red and white umbrella on a rain-soaked Dhaka street",
+      1600,
+      2000
     ]
   },
   {
@@ -313,12 +320,14 @@
       {
         "name": "Tanzil Shafique",
         "role": "Assistant Professor, University of Sheffield School of Architecture. Author of City of Desire: An Urban Biography of the Largest Slum in Bangladesh",
-        "place": "Sheffield, United Kingdom"
+        "place": "Sheffield, United Kingdom",
+        "url": "https://sheffield.ac.uk/architecture-landscape/people/academic/tanzil-shafique"
       },
       {
         "name": "A. K. M. Saleh Ahmed Anik",
         "role": "Architect and academician. Faculty Member, Department of Architecture, North South University",
-        "place": "Dhaka, Bangladesh"
+        "place": "Dhaka, Bangladesh",
+        "url": "https://www.northsouth.edu/faculty-members/seps/architecture/saleh-ahmed-anik.html"
       }
     ],
     "voices_heading": "Who spoke on the opening evening",
@@ -371,7 +380,13 @@
         ""
       ]
     ],
-    "voices_more_heading": "Also speaking"
+    "voices_more_heading": "Also speaking",
+    "poster": [
+      "p-healing-poster.webp",
+      "Poster for A Healing Space: an ink drawing of a lively public space under a flyover, with a child on a swing, people playing badminton and a tea stall",
+      1974,
+      2000
+    ]
   },
   {
     "id": "public-talk-urban-placemaking",
@@ -468,6 +483,12 @@
         "Start from local knowledge",
         "Show how what people here already know helped put the idea in context."
       ]
+    ],
+    "poster": [
+      "p-talk-poster.webp",
+      "Poster for the Talk on Urban Placemaking, showing the four speakers",
+      1350,
+      1350
     ]
   }
 ]
